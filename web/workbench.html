@@ -1,0 +1,3392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三国喝酒牌 · 卡组设计台与抽卡试玩</title>
+  <style>
+    :root {
+      /* 熟人版 · 玄黑极简主题 */
+      --bg: #0c0c0d;
+      --bg-elev: #141416;
+      --bg-card: #1a1a1d;
+      --bg-hover: #242428;
+      --bg-input: #101012;
+      --bg-topbar: rgba(12, 12, 13, 0.88);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.32);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --text: #f4f4f5;
+      --text-secondary: #d4d4d8;
+      --text-muted: #9a9aa2;
+      --text-dim: #66666e;
+      --accent: #f4f4f5;
+      --accent-fg: #111113;
+      --accent-soft: rgba(255, 255, 255, 0.08);
+      --accent-border: rgba(255, 255, 255, 0.45);
+      --switch-off: #323237;
+      --switch-knob-off: #a1a1aa;
+      --card-back-bg: linear-gradient(155deg, #1b1b1e 0%, #0e0e10 100%);
+      --card-front-bg: #17171a;
+      --card-front-inner-border: rgba(255, 255, 255, 0.18);
+      --card-front-text: #f4f4f5;
+      --card-front-sub: #d0d0d6;
+      --card-front-box: rgba(255, 255, 255, 0.04);
+      --card-portrait-bg: rgba(255, 255, 255, 0.03);
+      --card-watermark: rgba(255, 255, 255, 0.09);
+      --toast-bg: #f4f4f5;
+      --toast-fg: #111113;
+      --radius: 12px;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body.mode-ice {
+      /* 破冰版 · 素白极简主题 */
+      --bg: #f5f5f7;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f0f0f3;
+      --bg-input: #f8f8fa;
+      --bg-topbar: rgba(255, 255, 255, 0.9);
+      --border: rgba(0, 0, 0, 0.1);
+      --border-strong: rgba(0, 0, 0, 0.3);
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --text: #141416;
+      --text-secondary: #34343a;
+      --text-muted: #66666e;
+      --text-dim: #8e8e96;
+      --accent: #18181b;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(0, 0, 0, 0.05);
+      --accent-border: rgba(0, 0, 0, 0.45);
+      --switch-off: #d4d4d8;
+      --switch-knob-off: #ffffff;
+      --card-back-bg: linear-gradient(155deg, #ffffff 0%, #f0f0f3 100%);
+      --card-front-bg: #ffffff;
+      --card-front-inner-border: rgba(0, 0, 0, 0.16);
+      --card-front-text: #141416;
+      --card-front-sub: #3a3a42;
+      --card-front-box: #f7f7f9;
+      --card-portrait-bg: #f4f4f6;
+      --card-watermark: rgba(0, 0, 0, 0.07);
+      --toast-bg: #18181b;
+      --toast-fg: #ffffff;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease;
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-seal {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      letter-spacing: 2px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-groups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .seg-btn.view-active {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* Sticky Frozen Filter Controls */
+    .sticky-controls {
+      position: sticky;
+      top: var(--topbar-h, 66px);
+      z-index: 40;
+      background: var(--bg);
+      padding: 10px 0 8px;
+      margin: -10px 0 14px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 210px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px 7px 32px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+      background: var(--accent);
+    }
+
+    .btn-gold {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-gold:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-danger {
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-danger:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 0;
+      padding: 0 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .stats-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .stats-badges strong {
+      color: var(--text);
+    }
+
+    /* Character Config Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, opacity 0.2s;
+      position: relative;
+    }
+
+    .char-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .char-card.disabled {
+      opacity: 0.45;
+    }
+
+    .char-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .char-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .char-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      flex-shrink: 0;
+    }
+
+    .char-avatar-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-dim);
+      font-size: 11px;
+      cursor: pointer;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    .char-avatar-btn:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .char-avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .char-avatar-btn.has-illustration {
+      border-style: solid;
+    }
+
+    .char-avatar-btn.portrait-confirmed::after {
+      content: "✓";
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid var(--bg-card);
+      font-size: 9px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .char-name-input {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      width: 120px;
+      padding: 2px 6px;
+      transition: all 0.2s;
+    }
+
+    .char-name-input:hover {
+      border-color: var(--border);
+    }
+
+    .char-name-input:focus {
+      outline: none;
+      background: var(--bg-input);
+      border-color: var(--border-strong);
+    }
+
+    .char-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .custom-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+
+    .char-card.confirmed-collapsed {
+      padding: 12px 16px;
+      gap: 8px;
+      opacity: 0.9;
+    }
+
+    .char-card.confirmed-collapsed:hover {
+      opacity: 1;
+    }
+
+    .char-card.confirmed-collapsed .char-header {
+      padding-bottom: 8px;
+    }
+
+    .confirm-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s;
+      white-space: nowrap;
+    }
+
+    .confirm-btn:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .portrait-review-btn.is-confirmed {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .portrait-review-btn.is-confirmed:hover {
+      opacity: 0.88;
+    }
+
+    .portrait-review-btn.is-pending {
+      border-style: dashed;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .portrait-review-btn.is-pending:hover {
+      border-style: solid;
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .portrait-review-note-preview {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px dashed var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .portrait-review-note-preview:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .collapsed-summary {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s;
+    }
+
+    .collapsed-summary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .collapsed-summary-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .collapsed-summary-text strong {
+      color: var(--text);
+    }
+
+    .collapsed-summary-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .switch input {
+      display: none;
+    }
+
+    .switch-track {
+      width: 34px;
+      height: 19px;
+      background: var(--switch-off);
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--switch-knob-off);
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(15px);
+      background: var(--accent-fg);
+    }
+
+    .icon-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-dim);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+      border-color: var(--border);
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-item {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .opt-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .opt-tag {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-item.selected .opt-tag {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .opt-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .opt-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .opt-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Custom Editor Panel */
+    .custom-editor {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-editor-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .custom-input, .custom-textarea {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .custom-input:focus, .custom-textarea:focus {
+      border-color: var(--text);
+    }
+
+    .custom-textarea {
+      resize: vertical;
+      min-height: 68px;
+      line-height: 1.5;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+
+    /* Play Mode */
+    .play-view {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .play-view.active {
+      display: block;
+    }
+
+    .config-view.hidden {
+      display: none;
+    }
+
+    .play-stage {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .play-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .deck-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+    }
+
+    .deck-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .deck-status strong {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    /* 3D Playing Card */
+    .card-scene {
+      width: 100%;
+      max-width: 340px;
+      height: 500px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .playing-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .playing-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Card Back */
+    .card-back {
+      background: var(--card-back-bg);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card-back-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .card-back-frame::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .back-emblem {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .back-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      letter-spacing: 6px;
+      color: var(--text);
+    }
+
+    .back-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* Card Front */
+    .card-front {
+      transform: rotateY(180deg);
+      background: var(--card-front-bg);
+      color: var(--card-front-text);
+      border: 2px solid var(--border-strong);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .front-inner {
+      flex: 1;
+      min-height: 0;
+      border: 1px solid var(--card-front-inner-border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .front-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .front-name {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--card-front-text);
+    }
+
+    .front-seal {
+      padding: 3px 9px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .front-portrait {
+      height: 165px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: var(--card-portrait-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-dim);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .front-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .front-portrait.has-illustration {
+      flex: 0 0 248px;
+      border-style: solid;
+      background: #201714;
+    }
+
+    .front-portrait.has-illustration .portrait-backdrop {
+      position: absolute;
+      inset: 0;
+      object-position: center 30%;
+      filter: blur(22px) brightness(0.45);
+      transform: scale(1.2);
+    }
+
+    .front-portrait.has-illustration .portrait-art {
+      position: relative;
+      object-fit: contain;
+    }
+
+    .portrait-dialog {
+      width: min(440px, calc(100% - 24px));
+      max-height: calc(100dvh - 24px);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .portrait-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .portrait-dialog img {
+      display: block;
+      width: 100%;
+      max-height: 72dvh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--bg-input);
+    }
+
+    .portrait-dialog.is-comparing {
+      width: min(1080px, calc(100% - 24px));
+    }
+
+    .portrait-dialog.is-comparing #portraitPreview {
+      display: none;
+    }
+
+    .portrait-choices:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .portrait-choices.has-revision:not([hidden]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .portrait-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .portrait-choice:has(input:checked) {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .portrait-choice img {
+      aspect-ratio: 2 / 3;
+      max-height: 67dvh;
+    }
+
+    .portrait-choice span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      font-weight: 600;
+    }
+
+    .portrait-dialog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portrait-dialog-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    .portrait-review-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .portrait-review-bar input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .portrait-review-bar input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .portrait-dialog footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .portrait-watermark {
+      font-family: var(--font-serif);
+      font-size: 54px;
+      font-weight: 700;
+      color: var(--card-watermark);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .portrait-note {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    .front-skill-box {
+      flex: 1;
+      background: var(--card-front-box);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .front-skill-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--card-front-text);
+    }
+
+    .front-skill-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--card-front-sub);
+      font-weight: 500;
+    }
+
+    .play-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* History Panel */
+    .history-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 620px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-panel h3 {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .history-item-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .history-item-desc {
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-body textarea {
+      width: 100%;
+      min-height: 300px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .choice-card {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .choice-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .choice-card strong {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .choice-card span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--toast-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--toast-fg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal" id="brandSeal">酒</div>
+        <div>
+          <h1>三国喝酒牌 · 设计台</h1>
+          <p>40 角色双版本选技 · 自定义修改 · 即时抽卡试玩</p>
+        </div>
+      </div>
+
+      <div class="nav-groups">
+        <div class="segmented" role="tablist" aria-label="游戏版本">
+          <button class="seg-btn active" id="modeDeepBtn" data-mode="deep">● 熟人版（黑）</button>
+          <button class="seg-btn" id="modeIceBtn" data-mode="ice">○ 破冰版（白）</button>
+        </div>
+        <div class="segmented" role="tablist" aria-label="功能视图">
+          <button class="seg-btn view-active" id="viewConfigBtn" data-view="config">选技与自定义</button>
+          <button class="seg-btn" id="viewPlayBtn" data-view="play">抽卡试玩</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CONFIG VIEW -->
+    <section id="configView" class="config-view">
+      <div class="sticky-controls" id="stickyControls">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <input type="text" id="searchInput" placeholder="搜索角色、技能名或关键词..." />
+            </div>
+            <button class="pill active" data-filter="all">全部</button>
+            <button class="pill" data-filter="updated" id="updatedFilterPill">刚迭代 (17)</button>
+            <button class="pill" data-filter="unconfirmed" id="unconfirmedFilterPill">未确定 (40)</button>
+            <button class="pill" data-filter="confirmed" id="confirmedFilterPill">已确定 (0)</button>
+            <button class="pill" data-filter="portrait-unconfirmed" id="portraitUnconfirmedFilterPill">立绘待审 (40)</button>
+            <button class="pill" data-filter="portrait-confirmed" id="portraitConfirmedFilterPill">立绘已审 (0)</button>
+            <button class="pill" data-filter="enabled">已启用</button>
+            <button class="pill" data-filter="custom">已自定义</button>
+            <button class="pill" data-filter="rewrite">待重写</button>
+            <button class="pill" data-filter="disabled">已停用</button>
+          </div>
+          <div class="toolbar-right">
+            <select id="portraitEditionSwitch" class="btn" title="一键切换全部角色立绘版本" aria-label="一键切换全部角色立绘版本">
+              <option value="" selected disabled>切换全部立绘...</option>
+              <option value="latest">各角色选用最新版</option>
+              <option value="previous">各角色选用上一版</option>
+              <option value="original">全部选用第一版（原版）</option>
+              <option value="second">各角色选用第二版</option>
+              <option value="character">选用保留的人物性情版</option>
+              <option value="antigravity">选用 Antigravity 版（缺省用第二版或原版）</option>
+              <option value="redraw">选用早期重绘版（缺省用原版）</option>
+              <option value="revised">选用保留的修订版</option>
+              <option value="field">选用保留的全身新稿</option>
+              <option value="recast">选用保留的重绘稿</option>
+              <option value="scene">选用保留的场景版</option>
+            </select>
+            <button class="btn btn-gold" id="addCharBtn">＋ 新增角色</button>
+            <button class="btn" id="exportRewriteBtn">待重写清单 (0)</button>
+            <button class="btn" id="exportMdBtn">导出定稿表格</button>
+            <button class="btn btn-danger" id="resetBtn">↺ 恢复默认</button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stats-badges" id="statsBadges"></div>
+          <div id="syncStatus" style="font-size:12px; color:var(--text-muted);">○ 正在连接本地文件...</div>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- PLAY VIEW -->
+    <section id="playView" class="play-view">
+      <div class="play-stage">
+        <div class="deck-area">
+          <div class="deck-status">
+            <span>当前卡组：<strong id="playModeLabel">深度版（熟人局）</strong></span>
+            <span>剩余：<strong id="deckRemainCount">0</strong> / <span id="deckTotalCount">0</span> 张</span>
+          </div>
+
+          <div class="card-scene" id="cardScene" title="点击抽牌 / 翻牌">
+            <div class="playing-card" id="playingCard">
+              <div class="card-face card-back">
+                <div class="card-back-frame">
+                  <div class="back-emblem" id="backEmblem">酒</div>
+                  <div class="back-title">三国酒令</div>
+                  <div class="back-hint">点击牌面 或 按空格键抽牌</div>
+                </div>
+              </div>
+              <div class="card-face card-front">
+                <div class="front-inner">
+                  <div class="front-top">
+                    <div class="front-name" id="frontName">刘备</div>
+                    <div class="front-seal" id="frontSeal">深度局</div>
+                  </div>
+                  <div class="front-portrait" id="frontPortrait">
+                    <div class="portrait-watermark">备</div>
+                    <div class="portrait-note">立绘预留位</div>
+                  </div>
+                  <div class="front-skill-box">
+                    <div class="front-skill-name" id="frontSkillName">【桃园结义】</div>
+                    <div class="front-skill-desc" id="frontSkillDesc"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="play-controls">
+            <button class="btn btn-primary" id="drawNextBtn" style="padding: 10px 24px; font-size: 15px;">抽取下一张 (Space)</button>
+            <button class="btn btn-gold" id="reshuffleBtn">重新洗牌</button>
+          </div>
+        </div>
+
+        <aside class="history-panel">
+          <h3>
+            <span>已抽记录</span>
+            <span style="font-size: 12px; color: var(--text-muted);" id="historyCount">0 张</span>
+          </h3>
+          <div class="history-list" id="historyList">
+            <div style="color: var(--text-dim); font-size: 13px; text-align: center; padding: 24px 0;">
+              点击左侧牌背开始抽第一张牌
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="portraitDialog" class="portrait-dialog" aria-label="角色立绘">
+    <div class="portrait-dialog-header">
+      <div class="portrait-dialog-title">
+        <strong id="portraitDialogName">角色立绘</strong>
+        <span class="custom-badge" id="portraitDialogStatus">待评审</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn" id="prevPortraitBtn">← 上一位</button>
+        <button type="button" class="btn" id="nextUnconfirmedPortraitBtn">下一位待审 →</button>
+      </div>
+    </div>
+    <img id="portraitPreview" alt="" />
+    <div id="portraitChoices" class="portrait-choices" role="radiogroup" aria-label="选用立绘" hidden></div>
+    <div class="portrait-review-bar">
+      <input type="text" id="portraitReviewNoteInput" placeholder="立绘评审备注（选填，如：需重绘 / 动作微调 / 保留新版）..." />
+    </div>
+    <form method="dialog">
+      <footer>
+        <button type="button" class="btn" id="replacePortraitBtn">更换立绘</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" id="togglePortraitConfirmBtn">✓ 确认此立绘</button>
+          <button type="button" class="btn btn-primary" id="confirmAndNextPortraitBtn">✓ 确认并看下一位 →</button>
+          <button class="btn" autofocus>关闭</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="avatarFileInput" accept="image/*" style="display: none;" />
+
+  <!-- Export Markdown Modal -->
+  <div class="modal-backdrop" id="mdModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>📄 导出最终定稿（Markdown 表格）</h3>
+        <button class="icon-btn" data-close-modal="mdModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <span style="font-size:13px; color:var(--text-muted);">导出包含已启用角色的当前定稿方案：</span>
+          <div class="segmented">
+            <button class="seg-btn active" id="mdScopeBoth" data-scope="both">双版本对照表</button>
+            <button class="seg-btn" id="mdScopeCurrent" data-scope="current">仅当前版本</button>
+          </div>
+        </div>
+        <textarea id="mdOutput" readonly></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="downloadMdBtn">⬇️ 下载 .md 文件</button>
+        <button class="btn btn-primary" id="copyMdBtn">📋 一键复制</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Character Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-head">
+        <h3>＋ 新增自定义角色</h3>
+        <button class="icon-btn" data-close-modal="addModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label>角色名称</label>
+          <input class="custom-input" id="newCharName" placeholder="例如：曹丕 / 姜维 / 蔡文姬" />
+        </div>
+        <div class="field-group">
+          <label>熟人版技能名称 & 效果</label>
+          <input class="custom-input" id="newDeepName" placeholder="技能名（如：行殇）" />
+          <textarea class="custom-textarea" id="newDeepDesc" placeholder="输入熟人版技能效果..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>破冰版技能名称 & 效果（可留空，稍后补）</label>
+          <input class="custom-input" id="newIceName" placeholder="技能名（如：破冰互动）" />
+          <textarea class="custom-textarea" id="newIceDesc" placeholder="输入破冰版技能效果..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close-modal="addModal">取消</button>
+        <button class="btn btn-primary" id="confirmAddCharBtn">确认添加</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rewrite List Export Modal -->
+  <div class="modal-backdrop" id="rewriteListModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>待全部重写清单（三候选重做）</h3>
+        <button class="icon-btn" data-close-modal="rewriteListModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:var(--text-muted);">以下角色已被标记为「三个候选全部重写」，可直接一键复制发回重出三版新技能：</p>
+        <textarea id="rewriteListOutput" readonly></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close-modal="rewriteListModal">关闭</button>
+        <button class="btn btn-primary" id="copyRewriteListBtn">一键复制清单</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "sanguo_drinking_cards_v4";
+
+    const DEFAULT_CARDS = [
+      {
+        id: "liubei", name: "刘备",
+        deep: [
+          { name: "桃园结义", desc: "指定 2 人与你结拜，三人碰杯齐喊「不求同年同月生，但求此刻一起醉」各喝 1 口；没喊齐或笑场各加半口。" },
+          { name: "摔阿斗", desc: "点名全场今晚喝得最少的“摸鱼选手”喝 2 口；对方可拉 1 人各分摊 1 口。" },
+          { name: "仁德分酒", desc: "把杯中酒（或新倒 1 杯）分给 2～3 人喝下，对方需抱拳回「谢皇叔赏赐」。" }
+        ],
+        ice: [
+          { name: "桃园结义", desc: "选 2 位异性碰杯喝半口，用你手机拉一个 3 人小群起个抽象群名（发完第一句话就散，自然加微信不尴尬）。" },
+          { name: "三顾茅庐", desc: "端杯走到 1 位异性身边碰杯喝半口，顺势把对方旁边的座位“抢”过来（原座位的人去坐你的位置）。" },
+          { name: "皇叔点将", desc: "向 1 位异性提一个只能答「会 / 不会」的心动问题（如“会接受闪恋/姐弟恋/一见钟情吗”），答完共饮半口。" }
+        ]
+      },
+      {
+        id: "guanyu", name: "关羽",
+        deep: [
+          { name: "水淹七军", desc: "桌中放 1 只空杯，从你开始顺时针轮流往杯中倒酒（每次量自定，不可不倒），谁把酒倒溢出杯口谁喝 1 杯。" },
+          { name: "温酒斩华雄", desc: "桌中倒满 1 杯酒，挑任意 1 人一局猜拳，败者饮尽这杯“温酒”。" },
+          { name: "过五关斩六将", desc: "从下家起顺时针连续与最多 5 人单挑猜拳；每赢 1 人对方喝半口，你输 1 局即停并自罚 1 口（连赢 5 人全场敬你 1 口）。" }
+        ],
+        ice: [
+          { name: "温酒斩华雄", desc: "选 1 位异性一局猜拳；输家要把自己杯里倒一点酒给赢家，或直接替赢家喝掉杯中一半的酒。" },
+          { name: "刮骨疗毒", desc: "你闭眼伸出手，由指定的 1 位异性用指尖在你手背或掌心写一个字/数字；猜中对方喝半口，猜错你喝 1 口。" },
+          { name: "过关斩将", desc: "给桌上每位异性现起一个 2～4 字的今晚专属外号，谁觉得不好听就罚你喝半口。" }
+        ]
+      },
+      {
+        id: "zhangfei", name: "张飞",
+        deep: [
+          { name: "醉打督邮", desc: "你指定全场此刻酒杯最满的 1 人喝 1 口，再指定酒杯最空的 1 人把杯子倒满。" },
+          { name: "当阳喝断桥", desc: "你与左右两位邻座同时摇 1 颗骰子，凡点数不如你大的人各喝 1 口（若你最小则自喝 1 口）。" },
+          { name: "丈八蛇矛", desc: "你伸手直指对面 1 人，被指者与其左右紧挨着的 1 人（由你挑左或右）一起被“穿串”，两人各喝 1 口。" }
+        ],
+        ice: [
+          { name: "当阳断桥", desc: "目光锁定 1 位异性突然放杯喊「停！」，对方 2 秒内没举杯回应你就喝半口，并给你夹一口菜。" },
+          { name: "丈八蛇矛", desc: "点名桌上坐得最远、还没说过话的 2 位异性猜拳，输家要走过去找赢家碰杯喝半口。" },
+          { name: "粗中有细", desc: "选 1 位异性，你闭眼不看对方凭记忆说出其穿搭的 2 个细节（衣服颜色/饰品/美甲等）；说错 1 个喝半口，全对对方喝半口。" }
+        ]
+      },
+      {
+        id: "zhugeliang", name: "诸葛亮",
+        deep: [
+          { name: "空城计", desc: "背手藏瓶盖在单手或两手全空，伸双拳让指定 1 人猜“左/右/全空”；猜中你喝 1 口，猜错中计对方喝 2 口。" },
+          { name: "草船借箭", desc: "心里想 1～5 的数字（可写手机上），指定 3 人依次猜；每猜错 1 人喝半口，一旦猜中你喝 1 口并结束。" },
+          { name: "舌战群儒", desc: "你定主题（如带“酒”字的歌/词），全场顺时针接龙，3 秒卡壳者喝 1 口。" }
+        ],
+        ice: [
+          { name: "密信传情", desc: "开启「咬耳朵传话」——你选 1 位异性贴耳悄悄说一句 6 字以内的话，再往后传 2 人由最后一人大声念出；传歪全队喝半口，传对你自喝 1 口。" },
+          { name: "空城计", desc: "背手藏瓶盖在单手或两手全空，让 1 位异性来猜，且对方必须亲手轻轻掰开你的手指揭晓；猜中你喝 1 口，猜错对方喝 1 口。" },
+          { name: "观星识人", desc: "选 1 位异性，用一个词盲猜对方恋爱时的风格（如粘人/嘴硬心软/高冷/控制欲），对方只点头或摇头；猜中对方喝半口，猜错你喝 1 口。" }
+        ]
+      },
+      {
+        id: "zhaoyun", name: "赵云",
+        deep: [
+          { name: "七进七出", desc: "顺时针玩「逢 7 过」（逢 7 或 7 的倍数拍手喊“子龙”），出错者喝 1 口。" },
+          { name: "单骑救主", desc: "保任意 1 人本轮安全，并指定坐在其左右两边的 2 人各喝 1 口。" },
+          { name: "浑身是胆", desc: "与指定 1 人同时比出 1～3 根手指代表胆量，数字大者免喝，小者喝对方比出的口数（平局各喝 1 口）。" }
+        ],
+        ice: [
+          { name: "单骑救主", desc: "给全场 1 位异性“特权”——对方可立刻点名桌上任意 2 人喝半口，而你只需陪对方自己抿一小口。" },
+          { name: "浑身是胆", desc: "选 1 位异性，两人互相交换看手机 5 秒钟微信置顶或最近表情包（不想看可喝 1 口跳过）。" },
+          { name: "七进七出", desc: "选 1 位异性极速连猜 3 把拳，总败者要用对方的手机给自己发一个表情包。" }
+        ]
+      },
+      {
+        id: "machao", name: "马超",
+        deep: [
+          { name: "割须弃袍", desc: "你喊出 1 项外观特征（如穿黑鞋/戴手表/戴眼镜/穿外套），全场符合者各喝 1 口；若想免喝，可当场摘掉或脱下该物件自证“弃袍”。" },
+          { name: "西凉冲阵", desc: "你暗定顺时针或逆时针方向，由下家猜你往哪边冲锋：猜中拦截成功你喝 2 口，猜错则该方向紧挨你的 2 人各喝 1 口。" },
+          { name: "抹书离间", desc: "指定 2 人，你背手将 1 枚瓶盖悄悄塞给其中 1 人（或两手空空都不给），随后两人同时指认“谁拿了反书”；都猜对则你喝 2 口，猜错者各喝 1 口。" }
+        ],
+        ice: [
+          { name: "铁骑奔袭", desc: "选 1 位异性玩极速快问快答——你连抛 3 组二选一（如“可乐/奶茶、熬夜/早起、甜/盐”），对方 5 秒内答完你喝 1 口，卡壳对方喝半口。" },
+          { name: "西凉神威", desc: "选 1 位异性，双方互看对方淘宝购物车或外卖最近一单（不想展示可喝 1 口跳过）。" },
+          { name: "策马同行", desc: "选 1 位坐你对面的异性，起身走过去碰杯喝半口，顺手帮对方空了的杯子添上酒或饮料。" }
+        ]
+      },
+      {
+        id: "huangzhong", name: "黄忠",
+        deep: [
+          { name: "百步穿杨", desc: "弹 1 枚瓶盖或纸团去碰桌中央的空杯：碰中则指定任意 1 人喝 2 口，没中则自罚 1 口。" },
+          { name: "烈弓", desc: "指定全场目前杯中酒最多的人喝 1 口（并列一起喝）；若你自己最多，改指定 1 人替你喝半口。" },
+          { name: "老当益壮", desc: "单脚离地 10 秒稳稳喝完半口，落地或洒酒补 1 口；成功则指定全场最年轻的人喝 1 口。" }
+        ],
+        ice: [
+          { name: "百步穿杨", desc: "把 1 枚瓶盖轻滑向桌对面，停在离哪位异性最近的位置，你就走向对方碰杯喝半口并问 1 个想问的问题。" },
+          { name: "一箭双雕", desc: "眼神暗中锁定 2 位异性，倒数 3 秒双手同时指向 TA 们；被点到的 2 位异性互相碰杯喝半口认识一下。" },
+          { name: "宝刀未老", desc: "选 1 位异性，各自说一件“小时候干过最离谱的糗事”，全场评谁更离谱，胜者免喝、另一人喝半口。" }
+        ]
+      },
+      {
+        id: "pangtong", name: "庞统",
+        deep: [
+          { name: "铁索连环", desc: "指定 2 人绑定，同时与你猜拳；你全赢则两人各喝 1 口，全输你喝 1 口，一胜一负则输的那位喝 1 口。" },
+          { name: "凤雏涅槃", desc: "你先自干 1 口，随后全场所有人各自喝半口陪你重启。" },
+          { name: "连环计", desc: "点名 1 人喝半口，该人再点下 1 人喝 1 口，第 2 人再点第 3 人喝 1 口半（不可点你，层层加码）。" }
+        ],
+        ice: [
+          { name: "铁索连环", desc: "选 2 位异性各自轻扣对方一根手指（或手腕并排）同时举杯喝半口（害羞可改普通碰杯各喝 1 口）。" },
+          { name: "凤雏点缘", desc: "指定 1 位异性，让 TA 替你从全场选出“最像能和你聊到半夜的人”；被选中的人与你碰杯喝半口。" },
+          { name: "连环追问", desc: "你问 1 位异性 1 个问题，答完后由对方反问你 1 个同等尺度的问题，问答结束共饮半口。" }
+        ]
+      },
+      {
+        id: "jiangwei", name: "姜维",
+        deep: [
+          { name: "一计害三贤", desc: "你先自饮 1 口，随后点名场上 3 人每人各摇 1 颗骰子：只要 3 人中有任意 2 人点数相同，算“内讧反目”，这 3 人全员各喝 1 口；若 3 人点数全不相同，则你再补半口。" },
+          { name: "九伐中原", desc: "指定 1 人与你交替摇 2 颗骰子（每人最多摇 3 次）：先摇出两颗骰子点数之和为「9」者胜，败者喝 2 口；若 6 次皆未凑出 9，算“无功而返”，两人各喝 1 口。" },
+          { name: "天水智斗", desc: "指定 1 人与你玩「反向猜拳」（平局重来）：出拳按常规本该「输」的那一方反而获胜（如你出剪刀、对方出石头，则你胜），败者喝 1 口。" }
+        ],
+        ice: [
+          { name: "九伐中原", desc: "你连摇 1 颗骰子，每摇出新点数挑 1 位异性碰杯抿一口并可随时收手；一旦摇出重复点数则你自喝 1 口。" },
+          { name: "挑衅对赌", desc: "选 1 位异性，两人同时在桌下比 1～3 根手指再亮出：数字相同即心有灵犀碰杯喝半口，不同则你大气喝 1 口。" },
+          { name: "薪火相传", desc: "重演上一张最好玩的破冰互动，但把搭档换成你新选的 1 位异性（首张牌则自选 1 位异性碰杯喝半口）。" }
+        ]
+      },
+      {
+        id: "liushan", name: "刘禅",
+        deep: [
+          { name: "放权", desc: "指定 1 人做“相父”，把你抽牌的决定权交给他——由“相父”替你任选全场 1 人喝 1 口，你免喝。" },
+          { name: "乐不思蜀", desc: "你宣布自己“只顾享乐”，本轮免喝；但坐在你左右两边的 2 人替你操劳，各喝 1 口。" },
+          { name: "阿斗难扶", desc: "本轮你若想免喝，必须有 1 位玩家自愿站出来替你喝 1 口；若没人愿意“扶你”，改为你自喝 2 口。" }
+        ],
+        ice: [
+          { name: "放权相父", desc: "选 1 位异性当“相父”，由对方发一道轻松指令（如替对方拿杯饮料/坐到指定空位），完成共饮半口。" },
+          { name: "此间乐", desc: "全桌同时比「点赞」或「摊手」，比相同手势的异性互相碰杯喝半口。" },
+          { name: "躺平联盟", desc: "全员桌下同时伸 1～3 根手指亮出，与你数字相同的异性组成“躺平联盟”碰杯喝半口（无人相同你自喝半口）。" }
+        ]
+      },
+      {
+        id: "caocao", name: "曹操",
+        deep: [
+          { name: "宁教我负天下人", desc: "全场除你外所有人喝 1 口；举杯时你必须诚恳说「孤对不住诸位」，笑场或拒说改为你自罚 2 口。" },
+          { name: "挟天子以令诸侯", desc: "选 1 人当“天子”，你替其下旨点名另 2 人互夸一句并各喝 1 口；“天子”觉得敷衍可命两人各补半口。" },
+          { name: "望梅止渴", desc: "喊出极酸的食物，5 秒内谁先咽口水、皱眉或舔唇谁喝 1 口（无人中招你自喝 1 口）。" }
+        ],
+        ice: [
+          { name: "唯才是举", desc: "不解释任何理由，直接端杯走向全场你第一眼最有好感的 1 位异性，碰一下杯自己干掉 1 口（留白不解释反而最有心跳感）。" },
+          { name: "挟天子以令诸侯", desc: "选 1 位异性当“主公”，由对方发一道指令：把你和桌上另一位任意玩家换到相邻座位，换座者各喝半口。" },
+          { name: "宁教我负天下人", desc: "选 1 位异性做「残酷二选一」——你从桌上报出 2 位候选人名字，问对方“今晚续摊只能带走 1 个选谁”，选完三人各喝半口。" }
+        ]
+      },
+      {
+        id: "simayi", name: "司马懿",
+        deep: [
+          { name: "鹰视狼顾", desc: "指定 1 人与你玩「猜拳转头」：猜拳赢家手指上下左右、输家同时扭头，扭到同一方向算中伏喝 1 口（躲过则重来）。" },
+          { name: "高平陵之变", desc: "全场每人各摇 1 颗骰子，本轮胜负倒置：点数最小的 1 人（装弱胜出）免喝，点数最大的 1 人（锋芒太露）喝 1 口；若多人并列最大，则并列者各喝 1 口。" },
+          { name: "死守不出", desc: "指定 1 人与你面对面瞪眼比拼不眨眼（不可用手触碰或吹气）：谁先眨眼或笑场谁喝 1 口。" }
+        ],
+        ice: [
+          { name: "老谋深算", desc: "选 1 位异性，让对方从你手机相册最近 10 张照片里随机盲点 1 张放大看（不想展示可喝 2 口免罚）。" },
+          { name: "暗度陈仓", desc: "全场闭眼 5 秒，你悄悄起身走到 1 位你觉得今晚最有魅力的异性背后轻拍一下肩膀再回座；睁眼后不揭晓是谁拍的，被拍者微笑喝半口。" },
+          { name: "狼顾之相", desc: "向 1 位异性提一个不许说“都行”的恋爱二选一（如“更吃主动撩还是被撩 / 更看重颜值还是情绪价值”），答完共饮半口。" }
+        ]
+      },
+      {
+        id: "xiahoudun", name: "夏侯惇",
+        deep: [
+          { name: "拔矢啖睛", desc: "你自喝 1 口，再指定 1 人喝 2 口；对方大喊「元让饶命」并帮你满上酒可减半为 1 口。" },
+          { name: "刚烈反击", desc: "指定最近一次让你喝过酒的玩家立刻喝 1 口；若本局还没人罚过你，则你自喝半口并给右手边加满半杯。" },
+          { name: "独眼定乾坤", desc: "闭一只眼，双手食指从两侧慢慢对碰（仅 1 次）；碰上指定 1 人喝 1 口，没碰上自罚 1 口。" }
+        ],
+        ice: [
+          { name: "拔矢啖睛", desc: "你先豪爽自喝 1 口，换取让指定 1 位异性剥一颗花生/虾/糖果，或夹一口菜放到你碗里的权利（不想做可喝 1 口抵消）。" },
+          { name: "独眼盲猜", desc: "你闭眼伸出一只手，由桌上某位异性（大家眼神决定）用指尖轻轻碰一下你的手背；睁眼猜是谁，猜中对方喝 1 口，猜错你喝 1 口。" },
+          { name: "刚烈对赌", desc: "与 1 位异性同时报一个 1～10 的数字，相差不超过 2 即默契过关，碰杯喝半口并改口叫对方小名；否则你自喝 1 口。" }
+        ]
+      },
+      {
+        id: "guojia", name: "郭嘉",
+        deep: [
+          { name: "十胜十败", desc: "指定 1 人与你轮流互夸对方优点（不可重复），先卡壳或笑场说不下去的人喝 1 口。" },
+          { name: "遗计", desc: "你自喝 1 口，然后指定场上 2 人各喝 1 口（或指定 1 人独喝 2 口）。" },
+          { name: "奉孝断局", desc: "指定任意 2 人各摇 1 颗骰子，开摇前你先押谁大；押中则输家喝 2 口，押错则你喝 1 口。" }
+        ],
+        ice: [
+          { name: "奉孝断局", desc: "指定场上 2 位异性一局猜拳，开拳前你当面押注；押中则输家要给赢家倒酒并陪喝半口，押错你自喝 1 口。" },
+          { name: "遗计留名", desc: "选 1 位异性，双方把彼此的微信备注改成一个对方现取的搞笑/专属外号（没加微信的顺势先加上），改完共饮半口。" },
+          { name: "十胜十败", desc: "选 1 位异性玩「我有你没有（感情版）」，你说一句（如“我谈过异地恋/我曾深夜给喜欢的人发过消息”），对方有同款经历就微笑喝半口，不追问细节。" }
+        ]
+      },
+      {
+        id: "zhenji", name: "甄姬",
+        deep: [
+          { name: "步步生莲", desc: "从你开始顺时针玩「成语接龙」（允许谐音），先卡壳或重复的人喝 1 口。" },
+          { name: "洛神", desc: "指定 1 人与你轮流说带“水/氵”偏旁的字或词（如酒、江、河、海），先卡壳者喝 1 口。" },
+          { name: "倾国", desc: "全场比拼今晚谁穿的衣服颜色种类最多，穿得最花哨的那 1 人喝 1 口。" }
+        ],
+        ice: [
+          { name: "洛神", desc: "选 1 位异性，两人各自举杯隔空“碰杯”不说话，让全场起哄评谁眼神更有戏，输家喝半口。" },
+          { name: "倾国", desc: "点名全场你觉得声音最好听的 1 位异性，让对方用广播腔或低音念一句菜单上的菜名，念完两人共饮半口。" },
+          { name: "凌波微步", desc: "选 1 位异性合拍一张搞怪同框自拍发到聚会群（不愿拍喝 1 口跳过），拍完共饮半口。" }
+        ]
+      },
+      {
+        id: "caiwenji", name: "蔡文姬",
+        deep: [
+          { name: "胡笳十八拍", desc: "指定 1 人报出 1 位歌手，你俩轮流说出该歌手的歌名，先卡壳者喝 1 口（若合计接满 6 首则两人碰杯各喝半口）。" },
+          { name: "默写古籍", desc: "你定 1 个常见字（如酒/月/花/风），从下家起顺时针每人说 1 句含该字的古诗或歌词，先卡壳者喝 1 口。" },
+          { name: "悲歌", desc: "指定 1 人放一首自己最近听过的慢歌或情歌 10 秒，全场首位猜出歌名者指定 1 人喝 1 口；都没猜出则放歌者自喝 1 口。" }
+        ],
+        ice: [
+          { name: "胡笳清韵", desc: "选 1 位异性，你放一首你歌单里喜欢的歌前奏 5 秒，对方猜错喝半口，猜对则你喝 1 口并互推一首歌。" },
+          { name: "默书奇才", desc: "闭眼不看左手边 1 位异性，凭记忆说出对方今天的 2 个穿搭细节；全对对方喝半口，说错你喝半口。" },
+          { name: "文姬归汉", desc: "选 1 位异性轮流报同一位歌手的歌名，接满 4 首即默契达成碰杯喝半口，中途卡壳者喝半口。" }
+        ]
+      },
+      {
+        id: "zhangliao", name: "张辽",
+        deep: [
+          { name: "吴儿不夜啼", desc: "你随时喊一声「吴儿不夜啼」，全场立刻像“照相机”一样定格保持当下动作与表情 5 秒；期间谁先动或笑出声谁喝 1 口。" },
+          { name: "八百破十万", desc: "你先摇 1 颗骰子，其余人依次各摇 1 次：凡点数和你一模一样者撞点喝 2 口；没人撞点则你自喝 1 口。" },
+          { name: "逍遥津", desc: "指定你正对面坐着的 1 人喝 1 口，其左右紧挨着的 2 位邻座各陪喝半口。" }
+        ],
+        ice: [
+          { name: "突袭点名", desc: "突然指着 1 位异性喊「快问快答！」，对方 2 秒内脱口而出“今晚来之前最期待的事”，答完共饮半口，卡壳喝 1 口。" },
+          { name: "止啼憋笑", desc: "选 1 位异性面对面憋笑 5 秒（旁人负责起哄）；先笑出来的人喝半口，都憋住共饮半口。" },
+          { name: "夜袭换位", desc: "起身顺走任意 1 位异性手边的小物件（如杯垫/打火机），对方想拿回就得与你碰杯喝半口。" }
+        ]
+      },
+      {
+        id: "yangxiu", name: "杨修",
+        deep: [
+          { name: "鸡肋", desc: "指定 1 人与你倒数 3 秒同时比手势（握拳代表“进军”，摊掌代表“退兵”）：若两人手势相同，算你“猜透主公心思”反惹大祸，你喝 1 口；若手势不同，对方喝 1 口。" },
+          { name: "黄绢幼妇", desc: "你从“美食 / 地名 / 动物 / 影视剧”中选 1 个大类，从你开始顺时针每人说 1 个刚好 4 个字的相关词（不限成语、不可重复），先卡壳或字数不对的人喝 1 口。" },
+          { name: "恃才放旷", desc: "你说出 1 个你去过且自认为“在座其余人都没去过”的城市（或吃过的特色菜）：若真没人去过，全场陪你各喝半口；只要有哪怕 1 人去过，算你卖弄翻车，自喝 1 口。" }
+        ],
+        ice: [
+          { name: "一人一口酥", desc: "选桌上 1 道小吃或水果亲自夹给指定的 1 位异性，随后两人碰杯各喝半口。" },
+          { name: "鸡肋猜心", desc: "心里想 1～5 一个数，选 1 位异性猜（可问 1 个是非题）；猜中两人碰杯喝半口并互换微信，猜错你自喝 1 口。" },
+          { name: "食之无味", desc: "抛 1 道带点争议的恋爱或日常二选一（如日久生情 vs 一见钟情 / 吃香菜 vs 不吃香菜），全桌举手，少数派碰杯喝半口。" }
+        ]
+      },
+      {
+        id: "xunyu", name: "荀彧",
+        deep: [
+          { name: "驱虎吞狼", desc: "你挑 2 位公认能喝的玩家互斗：两人同时亮出 1～3 根手指，数字小的一方落败，喝掉对方亮出的口数；若两人数字相同，则两虎俱伤各喝 1 口。" },
+          { name: "荀令留香", desc: "全场检查此刻谁喷了香水（或随身带香氛护手霜/润唇膏），有香气者免喝，并由“最香”的 1 人指定 1 位没香气的人喝 1 口（若全场均无香气，则你点名 1 人陪你各喝 1 口）。" },
+          { name: "迎奉天子", desc: "你推举场上 1 位玩家暂任本轮「天子」，由对方先报出 1 个 1～6 的数字再摇 1 颗骰子：摇中则除你俩外全场各喝 1 口；没摇中则你与对方各喝 1 口。" }
+        ],
+        ice: [
+          { name: "驱虎吞狼", desc: "选 2 位气场很搭的异性一局猜拳，赢家向输家提 1 个八卦小问题（如“上次心动是什么时候”），答完共饮半口。" },
+          { name: "暗递空盒", desc: "把一只空杯或纸巾悄悄推给 1 位你想接触的异性，对方心领神会冲你一笑并与你碰杯喝半口。" },
+          { name: "妙计解围", desc: "点名全场最安静的 1 位异性，由你起一个 TA 感兴趣的话题聊两句，顺势共饮半口。" }
+        ]
+      },
+      {
+        id: "caozhi", name: "曹植",
+        deep: [
+          { name: "七步成诗", desc: "你定 1 个常见字（如酒 / 月 / 花 / 风 / 春），从下家起顺时针每人接 1 句含该字的古诗或歌词；累计接满 7 句算你败喝 2 口，中途谁卡壳或重复谁喝 1 口结束。" },
+          { name: "才高八斗", desc: "你定一个主题（数字/动物/颜色任选其一），从下家起顺时针每人说 1 个含该主题的四字成语，你作为才子免答首轮，先卡壳或重复者喝 1 口。" },
+          { name: "豆萁相煎", desc: "指定 2 位平时铁哥们，两人同时亮手选择“握拳（相守）”或“伸食指（背叛）”：都相守则你喝 1 口；一背叛一相守，相守者喝 2 口；都背叛，两人各喝 2 口。" }
+        ],
+        ice: [
+          { name: "七步成诗", desc: "选 1 位异性，两人轮流用 4 个字接力形容今晚的氛围或对方（每人说 2 句，如“微醺刚好/眼光不错”），卡壳喝半口。" },
+          { name: "才子点题", desc: "你报出一个词（如“夏天/微醺/心动”），选 1 位异性用 1 首歌名或电影名回应，聊完共饮半口。" },
+          { name: "借酒赋情", desc: "与 1 位异性各自在手机写下此刻脑海浮现的 1 个词同时亮屏，互相解释后共饮半口。" }
+        ]
+      },
+      {
+        id: "sunquan", name: "孙权",
+        deep: [
+          { name: "制衡", desc: "跳过本牌再抽 2 张：选 1 张自己执行，另 1 张直接甩给左手边玩家执行。" },
+          { name: "坐断东南", desc: "选你左侧或右侧半桌，那一侧玩家玩一轮「黑白配」，少数派各喝 1 口。" },
+          { name: "生子当如孙仲谋", desc: "全场年龄最大和最小（或今晚最早到与最晚到）的两人举杯互敬 1 口。" }
+        ],
+        ice: [
+          { name: "制衡换座", desc: "行使“换座权”——选 1 位坐得太远没聊上的异性，直接坐到对方旁边（把原位的人换走），新邻居碰杯喝半口。" },
+          { name: "坐断东南", desc: "选你左侧或右侧所有异性玩一轮「黑白配」，最后剩下的那 1 位“天选之人”与你单独碰杯喝半口，并可问你 1 个私人问题。" },
+          { name: "江东夜话", desc: "抛一个争议感情题（如“男女有没有纯友谊 / 恋爱后能不能看对方手机”），全场按正反方举手，少数派一起喝半口。" }
+        ]
+      },
+      {
+        id: "zhouyu", name: "周瑜",
+        deep: [
+          { name: "火烧赤壁", desc: "指定 1 人作“火源”喝 1 口，火势向其左右相邻各 1 人蔓延，三人一起各喝 1 口。" },
+          { name: "既生瑜何生亮", desc: "挑 1 位宿敌比手机电量个位数（大者胜）；败者喝 1 口并仰天长叹「既生瑜，何生亮！」。" },
+          { name: "反间计", desc: "选 2 位相邻（或最熟）的玩家互爆对方一个小缺点，说不出来的人喝 1 口。" }
+        ],
+        ice: [
+          { name: "曲有误，周郎顾", desc: "选 1 位异性，你放一首歌的前奏 5 秒（或哼 1 句），猜错对方喝半口；猜对你喝 1 口，并互推一首手机里循环最多的歌。" },
+          { name: "火烧连营", desc: "你先选 1 位异性敬半口，再由这位异性把火传给 TA 选的下一位异性敬半口，连传 3 人结束（全场吃瓜看谁点谁）。" },
+          { name: "周郎点兵", desc: "指定 1 位异性 3 秒内说出全场除你外 TA 觉得最有神秘感/最看不透的 1 个人，被点到者喝半口回敬。" }
+        ]
+      },
+      {
+        id: "huanggai", name: "黄盖",
+        deep: [
+          { name: "苦肉计", desc: "你自喝 1～3 口（自选），再指定场上任意 1 人必须喝下比你多 1 口的酒。" },
+          { name: "老当益壮", desc: "挑 1 人玩「瞪眼不眨眼」，先眨眼或笑场者喝 1 口。" },
+          { name: "铁索连船", desc: "你自喝 1 口，顺手拉左手边连续 2 位邻居一起下水，各陪喝半口。" }
+        ],
+        ice: [
+          { name: "苦肉计", desc: "你先自干 1 口，换取向任意 1 位异性提 1 个真·私人问题的权利（对方若觉得太私密，只需微笑喝 1 口即可免答，留足神秘感）。" },
+          { name: "连环同饮", desc: "选 1 位异性，由对方二选一决定你俩的喝法：同时同步抿一口，或者手臂交错喝交杯酒。" },
+          { name: "老将出马", desc: "选 1 位异性比谁先把桌上的一张扑克牌/杯垫吹翻面（或弹瓶盖比远），输家给赢家倒酒并喝半口。" }
+        ]
+      },
+      {
+        id: "xiaoqiao", name: "小乔",
+        deep: [
+          { name: "天香", desc: "你先指定 1 人喝 1 口，对方可以直接喝掉，也可以拒喝并加码 1 口传给下家（最多滚到 3 口，第 3 口必须喝）。" },
+          { name: "二乔对饮", desc: "指定场上 2 位玩家手挽手喝 1 口交杯酒（不愿交杯则两人各喝 1 口半）。" },
+          { name: "红颜", desc: "全场把各自手机翻面亮屏，当前电量最高的人与你碰杯各喝半口（若你自己最高则自喝 1 口）。" }
+        ],
+        ice: [
+          { name: "天香", desc: "把酒杯递到 1 位异性面前只说四个字「帮我喝点？」——对方爽快替喝则你给对方夹菜或添水回礼；被拒则笑着自喝 1 口。" },
+          { name: "红颜祸水", desc: "挑桌上 2 位你觉得气场最搭的异性猜拳，输家要给赢家倒酒并说一句「今晚听你的」。" },
+          { name: "双乔密谋", desc: "拉 1 位同性凑近窃窃私语 5 秒，合议票选出全场今晚穿得最有型/最撩的 1 位异性，一起走过去敬对方半口。" }
+        ]
+      },
+      {
+        id: "lusu", name: "鲁肃",
+        deep: [
+          { name: "缔盟", desc: "找出全场杯中酒最多和最少的两人，让酒最少者倒至与最多者持平，随后两人碰杯各喝 1 口。" },
+          { name: "指囷相赠", desc: "你大方给任意 2 人各满上一点酒，随后作为东道主自己陪喝 1 口，被倒酒的两人也各喝 1 口。" },
+          { name: "和事佬", desc: "你免喝，选 1 位今晚被针对最惨的玩家，全场除你俩外所有人向他致敬各喝半口。" }
+        ],
+        ice: [
+          { name: "缔盟牵线", desc: "客串红娘！挑 2 位还没互动过的异性碰杯喝半口，顺手把两人的微信名片推给彼此。" },
+          { name: "指囷相赠", desc: "选 1 位异性，问对方此刻最想吃哪道菜或喝哪种饮料，亲自给对方拿/夹过去，对方抿半口致谢。" },
+          { name: "和事佬", desc: "选 1 位刚才喝了不少的异性，你直接霸气替对方喝掉杯子里剩下的一半酒。" }
+        ]
+      },
+      {
+        id: "daqiao", name: "大乔",
+        deep: [
+          { name: "流离", desc: "本轮你免喝，直接把“喝酒权”甩给坐在你正对面的那位玩家，由对方喝 1 口。" },
+          { name: "国色", desc: "指定 1 人与你玩「黑白配（手心手背）」，两人出得一样则对方喝 1 口，不一样则你喝 1 口。" },
+          { name: "顾盼", desc: "全场倒数 3 秒同时指向桌上任意 1 人，被指得最多的人喝 1 口（平票则并列者各喝 1 口）。" }
+        ],
+        ice: [
+          { name: "国色点将", desc: "选 1 位异性，给对方下一个 5 秒完成的小指令（如“帮我挑一块水果/递杯水”），完成共饮半口。" },
+          { name: "流离转酒", desc: "你抿一小口，把“点名碰杯权”转交给你选的 1 位异性，由对方钦点下一位想碰杯的人喝半口。" },
+          { name: "温柔一刀", desc: "问指定的 1 位异性「微信里现在有没有想发消息又不敢发的人？」；答完喝半口，不想答喝 1 口。" }
+        ]
+      },
+      {
+        id: "zhangzhao", name: "张昭",
+        deep: [
+          { name: "内事不决问张昭", desc: "你当场提出 1 个无伤大雅的「二选一议题」（如甜 / 咸豆花、猫派 / 狗派、先洗头 / 先洗澡），倒数 3 秒全场同时举左手或右手表态：人数较少的一派各喝 1 口（平票则你自喝 1 口）。" },
+          { name: "主和派", desc: "倒数 3 秒全场同时亮手势表态——双手合十（主和）或单手握拳（主战）：若主和人数多于主战，所有主战者各喝 1 口；若主战人数大于等于主和，则你与所有主和者各喝 1 口。" },
+          { name: "江东二张", desc: "你选 1 位搭档结成“江东二张”，由旁人随口给 1 个日常词（如“夏天”“熬夜”“火锅”），你俩倒数 3 秒同时喊出 1 个联想词：居然同词则全场敬你俩各 1 口，不同词则你俩各喝 1 口。" }
+        ],
+        ice: [
+          { name: "火烧家门", desc: "挑 1 位异性，把对方杯子里的酒顺手替 TA 喝掉半口，顺势拉近距离。" },
+          { name: "以和为贵", desc: "客串红娘，点名桌上 2 位还没怎么说过话的异性碰杯喝半口认识一下。" },
+          { name: "内事不决", desc: "行使“换座权”——选 1 位坐得太远的异性，把你和对方旁边的座位互换，新邻居碰杯喝半口。" }
+        ]
+      },
+      {
+        id: "luxun", name: "陆逊",
+        deep: [
+          { name: "火烧连营", desc: "指定任意 1 人为“起火点”，该人喝 1 口后抛 1 枚硬币/瓶盖：正面则火势顺时针蔓延至下家（下家喝 1 口并继续抛），直至掷出反面“火灭”为止。" },
+          { name: "书生拜将", desc: "全场公投此刻“看着最清醒”的 1 人，由他与你各摇 1 颗骰子，点数小者喝 2 口；若他赢你，可顺手多指 1 人陪喝 1 口。" },
+          { name: "连营七百里", desc: "你报出一种颜色（如黑/白/灰），全场相邻座位穿戴同色者自动连成“营寨”，人数最长的一片连营全员各喝 1 口（无人相连则你喝 1 口）。" }
+        ],
+        ice: [
+          { name: "连营接力", desc: "你对 1 位异性说一个第一眼印象词（如“高冷/很会穿”），TA 再选下一位异性说印象词，连传 3 人后，4 人一起碰杯喝半口。" },
+          { name: "书生试探", desc: "选 1 位异性，盲猜对方“喝酒是越喝越安静还是越喝越话多”；猜中对方喝半口，猜错你喝 1 口。" },
+          { name: "谦逊请教", desc: "请 1 位异性安利一家 TA 私藏最爱的宝藏小店或最近买到最满意的东西，聊两句共饮半口。" }
+        ]
+      },
+      {
+        id: "zhoutai", name: "周泰",
+        deep: [
+          { name: "每疤赐酒", desc: "指定 1 位“主公”替你连续摇 1 颗骰子：每摇出 1 次 4/5/6（一道战疤），你喝半口、主公也陪敬半口，主公可随时喊停；一旦摇出 1/2/3 立即结束，由主公独喝 1 口作赏。" },
+          { name: "不屈十二创", desc: "你可以豪爽选择自己喝 1 口保全场平安；或选择硬汉扛伤（最多扛 3 口），你每多喝 1 口，就能点名 1 位场上其他人同喝 1 口。" },
+          { name: "孤身护主", desc: "你选 1 人当“主公”护在身后，其余人同时伸 1～3 根手指求和：总和为单数则你替主公喝 1 口，总和为双数则进攻的其余人各喝半口。" }
+        ],
+        ice: [
+          { name: "忠义护主", desc: "选 1 位异性当“主公”，你摇 1 颗骰子：1～3 点由你豪爽替主公喝 1 口，4～6 点则主公赏脸与你碰杯喝半口。" },
+          { name: "每疤赐酒", desc: "选 1 位异性替你连摇骰子，摇出 4/5/6 你俩碰杯各抿一口（可随时喊停），摇出 1/2/3 停手由你自喝半口收尾。" },
+          { name: "宣城护驾", desc: "点名 1 位你想照顾的异性免喝，由坐在对方左右两边的 2 人各喝半口起哄。" }
+        ]
+      },
+      {
+        id: "lvmeng", name: "吕蒙",
+        deep: [
+          { name: "声东击西", desc: "指定 1 人与你玩「猜拳转头」：猜拳赢家手指上下左右、输家同时扭头，扭到同一方向算中伏喝 1 口（躲过则重来）。" },
+          { name: "吴下阿蒙", desc: "全场报出今年完整读完的书本数，读得最少的人喝 1 口（若多人都是 0 本，则所有 0 本者各喝半口）。" },
+          { name: "士别三日", desc: "全场翻出手机里 3 年前的旧照展示 3 秒，公认变化最小（或最大，由你先定）的 1 人喝 1 口（不愿展示自喝 1 口）。" }
+        ],
+        ice: [
+          { name: "白衣渡江", desc: "与 1 位异性同时在桌下比出 1～3 根手指再亮出；数字一模一样即心有灵犀、全场喝半口，不一样则你俩共饮半口。" },
+          { name: "刮目相看", desc: "选 1 位异性，说出“刚进门觉得你是什么性格，刚才发现反差在哪”，对方点头认可就共饮半口。" },
+          { name: "克己留白", desc: "你把“我这杯怎么喝你说了算”的特权交给指定的 1 位异性，按对方的指示喝完并碰杯。" }
+        ]
+      },
+      {
+        id: "lvbu", name: "吕布",
+        deep: [
+          { name: "三姓家奴", desc: "3 秒内挑全场任意 1 人喊一声「义父」——喊出口则你免喝、“义父”赏面喝 1 口；拉不下脸自罚 2 口。" },
+          { name: "无双", desc: "指定 1 人喝 2 口；除非场上有 2 名其他玩家站出来各帮他分担 1 口（三英战吕布）。" },
+          { name: "方天画戟", desc: "你做擂主，全场其他人同时与你猜拳；输给你的人各喝 1 口，无人输则你自罚 2 口。" }
+        ],
+        ice: [
+          { name: "英雄气概", desc: "选 1 位异性直接掌心贴合比手掌大小；手大者绅士喝 1 口，手小者抿一小口。" },
+          { name: "方天画戟", desc: "与 1 位异性玩「手指抓逃」（你摊掌、对方食指抵你掌心，数到 3 你抓对方抽）；抓住对方喝半口，没抓住你喝 1 口。" },
+          { name: "三英抢美", desc: "选 1 位异性当“擂主”，最快举手的 2 位异性各说一句“为什么今晚该坐你旁边”，由擂主钦点胜者碰杯喝半口，败者喝 1 口。" }
+        ]
+      },
+      {
+        id: "diaochan", name: "貂蝉",
+        deep: [
+          { name: "离间", desc: "指定场上任意 2 人立刻单挑猜拳，输家喝 1 口，平局两人都喝 1 口，你坐山观虎斗。" },
+          { name: "闭月", desc: "出损友投票题（如“谁最容易喝断片/谁平时最装”），倒数 3 秒全场同时指人，得票最多者喝 1 口。" },
+          { name: "连环美人计", desc: "指定 1 人回答你提的劲爆真心话；老实答免喝，拒绝或敷衍喝 2 口。" }
+        ],
+        ice: [
+          { name: "闭月盲投", desc: "全场把答案私发给你（或闭眼指人），投「在座谁最会谈恋爱 / 最容易让人一眼心动」；只公布得票第一名（不揭晓谁投的），第一名微笑喝半口。" },
+          { name: "离间计", desc: "选 1 位异性发问「若必须把在座某位异性的微信置顶一周，你会选谁？」；被点到的人喝半口，不想答则自喝 1 口。" },
+          { name: "美人计", desc: "选 1 位异性，你用不超过 3 个词让对方猜你此刻心里想的是桌上哪一位；猜中被想到的人喝半口，猜错你俩各喝半口。" }
+        ]
+      },
+      {
+        id: "dongzhuo", name: "董卓",
+        deep: [
+          { name: "酒池肉林", desc: "你先喝 1 口，说出 1 个现实条件（如“微信置顶超 3 人/相册最近是自拍”），符合者全部陪喝 1 口。" },
+          { name: "暴虐无道", desc: "行使 10 秒霸权：任意点 1 人喝 1 口、1 人喝半口、1 人替你夹菜/递纸巾，抗旨加罚 1 口。" },
+          { name: "横征暴敛", desc: "说一件「我有你可能没有」的经历，全场没经历过的人各喝 1 口（全桌都经历过你自喝 1 口）。" }
+        ],
+        ice: [
+          { name: "酒池肉林", desc: "开启「我从来没有（微醺版）」——说一件带点暧昧或青春的事（如“我从来没有酒后给暗恋的人发过消息 / 没一见钟情过”），做过的人默默举杯喝半口（不解释，只看谁举杯）。" },
+          { name: "暴虐无道", desc: "行使 10 秒“霸总”权：点 1 位异性替你倒酒、另 1 位异性陪你碰杯喝半口（不想配合者自喝 1 口即可）。" },
+          { name: "西凉夜宴", desc: "所有人立刻亮出微信置顶的第一位是谁（只报身份如老板/闺蜜/前任/无置顶，不看内容）；没置顶或最神秘的人喝半口。" }
+        ]
+      },
+      {
+        id: "huatuo", name: "华佗",
+        deep: [
+          { name: "望闻问切", desc: "你挑出场上 1 人，在不看对方手机的前提下，直接盲猜对方此刻手机剩余电量的百分比：若误差在 ±15% 以内算“神医妙手”，对方喝 1 口；若猜偏超过 15% 算“误诊”，你自喝 1 口。" },
+          { name: "开颅治头痛", desc: "你指定 1 人问其敢不敢接受“开颅治疗”：对方若拒绝，直接稳妥喝 1 口；对方若敢接受，立刻摇 1 颗骰子——摇出 4/5/6（大）反由你喝 2 口，摇出 1/2/3（小）对方喝 2 口。" },
+          { name: "悬壶济世", desc: "你指定 1 位玩家喝 1 口白水或茶解酒，再由这位被救之人指定场上另外 2 人各摇 1 颗骰子比大小，点数小的人喝 1 口（点数相同则你这位神医喝 1 口）。" }
+        ],
+        ice: [
+          { name: "神医把脉", desc: "轻搭指定 1 位异性的手腕 3 秒，盲猜对方酒量好不好（或此刻心跳快不快）由对方揭晓；猜中对方喝半口，猜错你喝 1 口。" },
+          { name: "青囊解酒", desc: "选 1 位你想照顾的异性，亲自帮对方把杯子换水或加冰，并顺手替对方喝掉杯里剩的那半口。" },
+          { name: "五禽戏", desc: "选 1 位异性 3 秒内一起摆出同一种小动物表情（如猫/兔子），全场评谁更像，输家喝半口。" }
+        ]
+      },
+      {
+        id: "yuanshao", name: "袁绍",
+        deep: [
+          { name: "四世三公", desc: "全场亮出手机当前电量（或微信步数），数字最低者“家境贫寒”自罚 1 口。" },
+          { name: "万箭齐发", desc: "从下家起 3 秒内接龙说不重复的三国人物或成语，卡壳或说错者喝 1 口。" },
+          { name: "官渡之战", desc: "以你为界将全桌对半分成两队，每队各推 1 人一局猜拳，败阵的那一整队各喝半口。" }
+        ],
+        ice: [
+          { name: "官渡之战", desc: "选 1 位异性玩「3 秒默契二选一」（旁人连抛 3 组词如“猫/狗、日久生情/一见钟情、微醺/大醉”，同时脱口而出）；命中 2 题全场喝半口，否则你俩共饮半口。" },
+          { name: "四世三公", desc: "选 1 位异性互看对方手机锁屏壁纸，各用一句话瞎猜对方的性格，猜完碰杯喝半口。" },
+          { name: "合纵连横", desc: "全桌左右对半分两队，各派 1 位异性代表猜拳；输队每人喝半口，但输队代表可拉赢队里任意 1 位异性陪自己喝这半口。" }
+        ]
+      },
+      {
+        id: "zhangjiao", name: "张角",
+        deep: [
+          { name: "苍天已死", desc: "高喊「苍天已死，黄天当立！」，全场立刻右手摸头，最慢者喝 1 口；你喊得不够中二自罚 1 口。" },
+          { name: "雷击", desc: "闭眼随便报一个座位偏移（如“左手第 3 个”），被“天雷劈中”的人喝 1 口；劈中自己则全场陪喝半口。" },
+          { name: "鬼道", desc: "立刻反转抽牌方向（顺时针变逆时针），并指定原下家喝 1 口。" }
+        ],
+        ice: [
+          { name: "雷击心动", desc: "桌上轻转一只空瓶或手机，停下后指向哪位异性，你就与对方碰杯喝半口并问 1 个想问的问题。" },
+          { name: "黄天当立", desc: "反转抽牌方向（顺时针变逆时针），与你的“新下家”碰杯喝半口打个招呼。" },
+          { name: "太平要术", desc: "抛一个玄学题（如“最信星座 / MBTI / 塔罗 / 一律不信”），跟你选同一个的异性举杯共饮半口。" }
+        ]
+      },
+      {
+        id: "menghuo", name: "孟获",
+        deep: [
+          { name: "七擒七纵", desc: "挑 1 名死对头极速猜拳先赢满 2 局为止；败者喝 1 口并服软说「甘拜下风」。" },
+          { name: "祸首", desc: "你点名 3 人各喝半口，同时自己豪迈干掉 1 口半扛起火力。" },
+          { name: "蛮王冲撞", desc: "全场微信摇骰子（或报数比大小），点数最小者喝 1 口。" }
+        ],
+        ice: [
+          { name: "七擒七纵", desc: "选 1 位异性极速连猜 3 把拳，若出现连续 2 把出得一模一样即默契达成共饮半口，否则输家喝半口。" },
+          { name: "南蛮豪情", desc: "霸气替桌上任意 2 位异性各挡掉半口酒（由你一口喝下 1 口），瞬间拉满好感。" },
+          { name: "野性直觉", desc: "选 1 位异性，凭直觉盲猜对方“在感情里是先动心还是慢热”；猜中对方微笑喝半口，猜错你喝 1 口。" }
+        ]
+      },
+      {
+        id: "zhurong", name: "祝融",
+        deep: [
+          { name: "烈刃", desc: "你先喝半口，挑 1 人比谁更快无误念完绕口令（如“红鲤鱼与绿鲤鱼与驴”），嘴瓢者喝 1 口。" },
+          { name: "巨象", desc: "点名全场力气最大/最壮的 1 人喝 1 口，对方可拉 1 位最瘦小的队友陪喝半口。" },
+          { name: "火神后裔", desc: "心里藏一个 1～6 的雷区数字，大家轮流报数，撞雷的人喝 1 口。" }
+        ],
+        ice: [
+          { name: "烈刃直球", desc: "选 1 位异性直球发问「今晚在座的异性里，哪位的穿搭或气质最戳你？」（可只给提示不点名，答完共饮半口）。" },
+          { name: "火辣微醺", desc: "说一件自己做过最大胆/冲动的事，全场觉得够猛就一起喝半口致敬，不够猛你自喝 1 口。" },
+          { name: "飞刀定情", desc: "轻抛一张杯垫/扑克牌到桌面上，离哪位异性最近，对方陪你喝半口并互加微信。" }
+        ]
+      },
+      {
+        id: "gongsunzan", name: "公孙瓒",
+        deep: [
+          { name: "白马义从", desc: "你指定一种桌上常见颜色（白/黑/蓝等），凡此刻穿戴该颜色者都是你的“白马义从”随你同饮半口；其余未穿者合议推 1 人喝 1 口。" },
+          { name: "易京高楼", desc: "你背手将 1 枚瓶盖藏在左或右手，其余人同时举左手或右手“攻城”：猜错手者各喝 1 口；若过半数人猜对破城，你“楼中自焚”喝 2 口。" },
+          { name: "义之所至", desc: "你先自饮 1 口，其余人闭眼倒数 3 秒同时决定是否举手“生死相随”：举手者陪你喝半口；若竟无一人响应，全场“背信弃义”各喝 1 口。" }
+        ],
+        ice: [
+          { name: "白马义从", desc: "喊一种穿搭色（如白/黑/牛仔蓝），全场身上带该颜色的异性一起向你举杯共饮半口。" },
+          { name: "易京守楼", desc: "你背手将 1 枚瓶盖藏在左或右手，选 1 位异性轻点你手背猜哪只手；猜中你喝 1 口，猜错对方喝半口。" },
+          { name: "义之所至", desc: "你先自饮半口，选 1 位异性问愿不愿意陪喝半口——愿意则两人碰杯，害羞拒绝则由对方指定另 1 人替喝半口。" }
+        ]
+      },
+      {
+        id: "jiaxu", name: "贾诩",
+        deep: [
+          { name: "完杀", desc: "你在 1～100 中暗定 1 个数字，全场顺时针报数并不断缩小范围（数字炸弹），直接踩中该数字的人喝 1 口。" },
+          { name: "明哲保身", desc: "你免喝，全场其余人同时伸出 1～3 根手指，伸出相同数字最多的一批人因“结党营私”各喝 1 口（无人撞号则你自喝 1 口）。" },
+          { name: "毒士乱武", desc: "你免喝，指定酒量最好和最差的 2 人组队各摇 1 颗骰子：点数之和小于 7 则他俩各喝 1 口，大于等于 7 则其余看戏者各喝半口。" }
+        ],
+        ice: [
+          { name: "乱武破冰", desc: "全场所有人同时找自己左右任意一位异性邻居（或对角异性）碰杯喝半口，瞬间打破僵局。" },
+          { name: "毒士真心", desc: "问 1 位异性「如果今晚结束后只能发一条晚安给在座的 1 个人，你发给谁？」；不想点名可微笑喝 1 口跳过。" },
+          { name: "帷幕暗涌", desc: "你免喝，私下给桌上任意 1 位异性发一条微信（或递小纸条），内容由你定，对方看完只微笑不许念出，随后两人隔空碰杯喝半口。" }
+        ]
+      }
+    ];
+
+    // Built-in artwork in creation order. Each entry has a portrait and a matching thumbnail.
+    const PORTRAIT_EDITIONS = new Map([
+      ["liubei", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["guanyu", new Map([["original", "原版"], ["redraw", "第二版"], ["antigravity", "Antigravity版"], ["character", "人物性情版"]])],
+      ["zhangfei", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["zhugeliang", new Map([["original", "原版"], ["redraw", "第二版"], ["antigravity", "Antigravity版"], ["character", "人物性情版"]])],
+      ["zhaoyun", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["machao", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["huangzhong", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["pangtong", new Map([["original", "原版"], ["antigravity", "第二版 · Antigravity版"], ["character", "人物性情版"]])],
+      ["jiangwei", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])],
+      ["liushan", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"]])],
+      ["caocao", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["simayi", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])],
+      ["xiahoudun", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])],
+      ["guojia", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["zhenji", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["caiwenji", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["zhangliao", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"]])],
+      ["yangxiu", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"], ["recast", "才解阔门"]])],
+      ["xunyu", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["caozhi", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["sunquan", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["zhouyu", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])],
+      ["huanggai", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"]])],
+      ["xiaoqiao", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["lusu", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"], ["recast", "指囷赠米"]])],
+      ["daqiao", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])],
+      ["zhangzhao", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"]])],
+      ["luxun", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])],
+      ["zhoutai", new Map([["original", "原版"], ["redraw-original", "第二版原稿"], ["merit", "吴宴陈功"], ["redraw", "第二版 · 清醒"]])],
+      ["lvmeng", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["lvbu", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])],
+      ["diaochan", new Map([["original-draft", "初版原稿"], ["character", "第二版 · 人物性情版"], ["original", "原版 · 轻醺"], ["garden", "花园幽会"]])],
+      ["dongzhuo", new Map([["original", "原版"], ["redraw", "第二版"], ["scene", "汉宫夜宴"], ["character", "人物性情版"]])],
+      ["huatuo", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"]])],
+      ["yuanshao", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["zhangjiao", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["menghuo", new Map([["original", "原版"], ["redraw", "第二版"], ["character", "人物性情版"], ["hall", "寨中较力"]])],
+      ["zhurong", new Map([["original", "原版"], ["scene", "第二版 · 山林寻踪"], ["recast", "南中女将"], ["field", "山径领军"]])],
+      ["gongsunzan", new Map([["original", "原版"], ["redraw", "第二版"], ["revised", "修订版"], ["character", "人物性情版"]])],
+      ["jiaxu", new Map([["original", "原版"], ["character", "第二版 · 人物性情版"]])]
+    ]);
+
+    const USER_DEEP_PROGRESS = {
+      liubei: { selected: "custom", custom: { name: "桃园结义", desc: "指定 2 人与你结拜，三人碰杯各喝 1 口。" } },
+      guanyu: { selected: 0 },
+      zhangfei: { selected: 1 },
+      zhugeliang: { selected: "custom", custom: { name: "空城计", desc: "背手在单手藏 1 枚瓶盖或两手皆空，伸双拳让指定 1 人猜“有”或“无”；猜中你喝 1 口，猜错中计对方喝 2 口。" } },
+      zhaoyun: { selected: "custom", custom: { name: "七进七出", desc: "从你开始顺时针玩「逢 7 过」（含 7 或 7 的倍数拍手喊“子龙”），出错者喝 1 口。" } },
+      machao: { selected: "custom", custom: { name: "割须弃袍", desc: "你喊出 1 项外观特征（如穿黑鞋 / 戴手表 / 戴眼镜 / 穿外套），全场符合者各喝 1 口。" } },
+      huangzhong: { selected: 0 },
+      pangtong: { selected: "custom", custom: { name: "铁索连环", desc: "指定 2 人与你各猜 2 局拳：若你全输则自喝 1 口；否则那 2 人每输 1 局便喝 1 口。" } },
+      jiangwei: { selected: "custom", custom: { name: "一计害三贤", desc: "你点名场上 3 人，每人各摇 1 颗骰子：只要有任意 2 人点数相同，算“内讧反目”，这 3 人各喝 1 口；若 3 人点数全不相同，则你喝 1 口。" } },
+      liushan: { selected: "custom", custom: { name: "乐不思蜀", desc: "指定在场离家最远的 1 人喝 1 口。" } },
+      caocao: { selected: "custom", custom: { name: "青梅煮酒", desc: "指定 1 人听你描述 1 位在座人物：对方猜对则你喝 1 口，猜错则对方喝 1 口。" } },
+      simayi: { selected: 0 },
+      xiahoudun: { selected: "custom", custom: { name: "屯田", desc: "为你左右两位邻座倒满酒杯，随后三人碰杯共饮 1 杯。" } },
+      guojia: { selected: 0 },
+      zhenji: { selected: 0 },
+      caiwenji: { selected: 0 },
+      zhangliao: { selected: "custom", custom: { name: "吴儿不夜啼", desc: "你随时喊一声「张辽来了」，全场立刻定格保持当下动作与表情 5 秒；期间谁先动或笑出声谁喝 1 口。" } },
+      yangxiu: { selected: "custom", custom: { name: "鸡肋", desc: "你说出 1 件自己做过的事：若在场有人做过，则其余未做过的人各喝 1 口；若全场都没做过，则你自己喝 1 口。" } },
+      xunyu: { selected: "custom", custom: { name: "驱虎吞狼", desc: "你指定除自己以外杯中酒最多的 2 人一局猜拳，败者喝 1 口。" } },
+      caozhi: { selected: 0 },
+      sunquan: { selected: 2 },
+      zhouyu: { selected: "custom", custom: { name: "曲有误 周郎顾", desc: "指定 1 人从你的歌单中随机播放音乐 15 秒，由你说出歌名：说对则对方喝 1 杯，说错则你自喝 1 杯。" } },
+      huanggai: { selected: "custom", custom: { name: "苦肉", desc: "你先自喝 1～3 口，再指定场上任意 1 人喝下比你多 1 口的酒。" } },
+      xiaoqiao: { selected: "custom", custom: { name: "红颜", desc: "全场同时打开抖音刷视频，第一个刷到异性擦边视频的人喝 1 杯。" } },
+      lusu: { selected: 0 },
+      daqiao: { selected: 2 },
+      zhangzhao: { selected: 0 },
+      luxun: { selected: "custom", custom: { name: "火烧连营", desc: "全场检查是否随身带了打火机，没带的人各喝 1 口。" } },
+      zhoutai: { selected: "custom", custom: { name: "每疤赐酒", desc: "指定场上任意 1 人与你比拼前任数量，数量较少者喝 1 口（相同则各喝半口）。" } },
+      lvmeng: { selected: "custom", custom: { name: "吴下阿蒙", desc: "从你开始顺时针轮流引用 1 句最近看过的文艺作品台词或句子（不可重复），先卡壳者喝 1 杯。" } },
+      lvbu: { selected: "custom", custom: { name: "三姓家奴", desc: "选择场上 2 人并喊一声「义父」，被喊到的 2 人各喝 1 杯。" } },
+      diaochan: { selected: "custom", custom: { name: "连环计", desc: "指定场上任意 2 人一局猜拳，败者喝 1 口。" } },
+      dongzhuo: { selected: "custom", custom: { name: "酒池肉林", desc: "你先自喝 1 口，随后全场核对各自最近一条朋友圈，异性点赞数最多（或占比最高）的 1 人陪喝 1 口。" } },
+      huatuo: { selected: "custom", custom: { name: "开颅问疾", desc: "你挑出场上 1 人摇 1 颗骰子，由你盲猜结果大小（1～3 为小，4～6 为大）：猜对则对方喝 1 口，猜错则你自喝 1 口。" } },
+      yuanshao: { selected: "custom", custom: { name: "官渡之战", desc: "全场平分为两队（若总人数为单数则你轮空作裁判），两队进行车轮战猜拳，败阵一方全员各喝 1 口。" } },
+      zhangjiao: { selected: "custom", custom: { name: "雷击", desc: "你蒙上眼睛，由另 1 人依次指向场上各位玩家，你盲判每位“喝”或“不喝”，被判“喝”的人各喝 1 口。" } },
+      menghuo: { selected: "custom", custom: { name: "蛮王", desc: "指定场上任意 1 人与你掰手腕，败者喝 1 口。" } },
+      zhurong: { selected: "custom", custom: { name: "南蛮入侵", desc: "你先摇 1 颗骰子，其余人依次各摇 1 次：点数比你小的人各喝 1 口；若你的点数全场最小，则你自喝 1 口。" } },
+      gongsunzan: { selected: "custom", custom: { name: "白马义从", desc: "你指定 1 种常见颜色（如白 / 黑 / 蓝），此刻穿戴该颜色者为你的“白马义从”免喝，其余未穿戴者各喝 1 口。" } },
+      jiaxu: { selected: 0 }
+    };
+
+    function buildInitialState() {
+      return DEFAULT_CARDS.map((c) => {
+        const savedDeep = USER_DEEP_PROGRESS[c.id] || {};
+        return {
+          id: c.id,
+          name: c.name,
+          enabled: true,
+          avatar: "",
+          portraitConfirmed: false,
+          portraitReviewNote: "",
+          deep: {
+            options: c.deep.map((o) => ({ ...o })),
+            selected: savedDeep.selected !== undefined ? savedDeep.selected : 0,
+            custom: savedDeep.custom ? { ...savedDeep.custom } : { name: "", desc: "" },
+            justUpdated: Boolean(savedDeep.justUpdated),
+            confirmed: false
+          },
+          ice: {
+            options: c.ice.map((o) => ({ ...o })),
+            selected: 0,
+            custom: { name: "", desc: "" },
+            justUpdated: false,
+            confirmed: false
+          },
+          isUserAdded: false
+        };
+      });
+    }
+
+    let cards = loadState();
+    let currentMode = "deep"; // "deep" | "ice"
+    let currentView = "config"; // "config" | "play"
+    let currentFilter = "all";
+    let searchQuery = "";
+    let mdScope = "both";
+    let pendingAvatarCardId = null;
+
+    // Play deck state
+    let playDeck = [];
+    let playHistory = [];
+    let isCardFlipped = false;
+
+    const API_URL = location.protocol === "file:" ? "http://127.0.0.1:8765/api/cards" : "/api/cards";
+    let syncTimer = null;
+    let saveQueue = Promise.resolve();
+    let saveRevision = 0;
+    let deckVersion = null;
+
+    function setSyncStatus(text) {
+      const el = document.getElementById("syncStatus");
+      if (el) el.textContent = text;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return buildInitialState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return buildInitialState();
+        return parsed;
+      } catch (e) {
+        return buildInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+      } catch (e) {
+        showToast("本地存储空间不足，建议减少上传大图");
+      }
+
+      setSyncStatus("保存中...");
+      clearTimeout(syncTimer);
+      const revision = ++saveRevision;
+      syncTimer = setTimeout(() => {
+        const body = JSON.stringify(cards);
+        saveQueue = saveQueue.then(() => writeCards(body, revision));
+      }, 250);
+    }
+
+    async function writeCards(body, revision) {
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...(deckVersion ? { "If-Match": deckVersion } : {}) },
+          body
+        });
+        if (res.status === 412) {
+          setSyncStatus("其他页面已更新牌组，请刷新后重新编辑");
+          return;
+        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        deckVersion = res.headers.get("ETag");
+        const data = await res.json();
+        if (revision === saveRevision) setSyncStatus("● 已保存 " + (data.savedAt || ""));
+      } catch (e) {
+        if (revision === saveRevision) setSyncStatus("○ 未同步到服务器");
+      }
+    }
+
+    async function syncFromLocalFile() {
+      renderCards();
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const remote = await res.json();
+        if (Array.isArray(remote) && remote.length > 0) {
+          deckVersion = res.headers.get("ETag");
+          cards = remote;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+          } catch (e) {}
+          renderCards();
+          setSyncStatus("● 已直连本地文件（修改自动写入）");
+        }
+      } catch (e) {
+        setSyncStatus("○ 离线模式（双击 start-sanguo.command 可开启文件直连）");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const DEFAULT_PORTRAIT_EDITIONS = new Map([["zhoutai", "redraw"], ["menghuo", "hall"]]);
+    const PORTRAIT_SUFFIX_OVERRIDES = new Map([
+      ["zhoutai", new Map([["redraw-original", "v2"], ["redraw", "-sober"]])],
+      ["diaochan", new Map([["original-draft", ""], ["original", "-light"]])]
+    ]);
+
+    function getPortraitEdition(card) {
+      const editions = PORTRAIT_EDITIONS.get(card.id);
+      if (card.portraitEdition === "uploaded" && card.avatar) return "uploaded";
+      if (editions?.has(card.portraitEdition)) return card.portraitEdition;
+      if (card.avatar) return "uploaded";
+      if (card.portraitEdition && editions) return Array.from(editions.keys()).at(-1);
+      return DEFAULT_PORTRAIT_EDITIONS.get(card.id) ?? (editions?.has("antigravity") ? "antigravity" : "original");
+    }
+
+    function getPortraitSrc(card, thumbnail = false, edition = getPortraitEdition(card)) {
+      if (edition === "uploaded" && card.avatar) return card.avatar;
+      if (!PORTRAIT_EDITIONS.get(card.id)?.has(edition)) return "";
+      const suffix = PORTRAIT_SUFFIX_OVERRIDES.get(card.id)?.get(edition)
+        ?? { original: "", redraw: "v2", revised: "v3" }[edition] ?? `-${edition}`;
+      const extension = edition === "antigravity" ? "jpg" : "webp";
+      return `sanguo-portraits/${card.id}${suffix}${thumbnail ? "-thumb" : ""}.${extension}`;
+    }
+
+    function openPortraitPreview(card) {
+      pendingAvatarCardId = card.id;
+      const dialog = document.getElementById("portraitDialog");
+      const preview = document.getElementById("portraitPreview");
+      const choices = document.getElementById("portraitChoices");
+      const nameEl = document.getElementById("portraitDialogName");
+      const statusEl = document.getElementById("portraitDialogStatus");
+      const noteInput = document.getElementById("portraitReviewNoteInput");
+      const toggleBtn = document.getElementById("togglePortraitConfirmBtn");
+      const nextBtn = document.getElementById("confirmAndNextPortraitBtn");
+
+      const isConfirmed = Boolean(card.portraitConfirmed);
+      const remainUnconfirmed = cards.filter((c) => !c.portraitConfirmed && c.id !== card.id).length;
+      if (nameEl) nameEl.textContent = `${card.name} · 立绘评审`;
+      if (statusEl) statusEl.textContent = isConfirmed ? "✓ 立绘已确认" : "待评审";
+      if (noteInput) noteInput.value = card.portraitReviewNote || "";
+      if (toggleBtn) {
+        toggleBtn.textContent = isConfirmed ? "取消立绘确认" : "✓ 确认此立绘";
+        toggleBtn.classList.toggle("btn-primary", !isConfirmed && remainUnconfirmed === 0);
+      }
+      if (nextBtn) {
+        if (remainUnconfirmed > 0) {
+          nextBtn.hidden = false;
+          nextBtn.textContent = `✓ 确认并看下一位 (${remainUnconfirmed}) →`;
+        } else if (!isConfirmed) {
+          nextBtn.hidden = false;
+          nextBtn.textContent = "✓ 确认并完成";
+        } else {
+          nextBtn.hidden = true;
+        }
+      }
+
+      const editions = Array.from(PORTRAIT_EDITIONS.get(card.id) || []).reverse();
+      choices.classList.toggle("has-revision", editions.length > 1);
+      if (card.avatar) editions.push(["uploaded", "自定义"]);
+      const compare = editions.length > 1;
+      dialog.classList.toggle("is-comparing", compare);
+      choices.hidden = !compare;
+      if (compare) {
+        preview.removeAttribute("src");
+        const selected = getPortraitEdition(card);
+        choices.innerHTML = editions.map(([value, label]) => `
+          <label class="portrait-choice">
+            <img src="${escapeHtml(getPortraitSrc(card, false, value))}" alt="${escapeHtml(card.name)}${label}立绘" />
+            <span><input type="radio" name="portraitEdition" value="${value}" aria-label="选用${label}" ${value === selected ? "checked" : ""} />${label}</span>
+          </label>`).join("");
+      } else {
+        choices.replaceChildren();
+        const src = getPortraitSrc(card);
+        preview.hidden = !src;
+        if (src) {
+          preview.src = src;
+        } else {
+          preview.removeAttribute("src");
+        }
+        preview.alt = `${card.name}立绘`;
+      }
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function getActiveSkill(card, mode) {
+      const m = card[mode];
+      if (m.selected === "rewrite") {
+        const note = (m.rewriteNote || "").trim();
+        return {
+          name: "待全部重写",
+          desc: note ? `（三个候选待全部重写｜方向：${note}）` : "（该角色的三个候选已标记为待全部重写）",
+          isCustom: false,
+          isRewrite: true,
+          tag: "待重写"
+        };
+      }
+      if (m.selected === "custom") {
+        const name = (m.custom.name || "").trim() || "自定义技能";
+        const desc = (m.custom.desc || "").trim() || "（尚未填写技能效果）";
+        return { name, desc, isCustom: true, isRewrite: false, tag: "自定义" };
+      }
+      const idx = typeof m.selected === "number" && m.options[m.selected] ? m.selected : 0;
+      const opt = m.options[idx] || { name: "未命名", desc: "" };
+      return { name: opt.name, desc: opt.desc, isCustom: false, isRewrite: false, tag: ["A", "B", "C"][idx] || "A" };
+    }
+
+    function renderStats() {
+      const total = cards.length;
+      const enabledCount = cards.filter((c) => c.enabled).length;
+      const customCount = cards.filter((c) => c[currentMode].selected === "custom").length;
+      const rewriteModeCount = cards.filter((c) => c[currentMode].selected === "rewrite").length;
+      const updatedModeCount = cards.filter((c) => c[currentMode].justUpdated).length;
+      const confirmedCount = cards.filter((c) => Boolean(c[currentMode].confirmed)).length;
+      const unconfirmedCount = total - confirmedCount;
+      const portraitConfirmedCount = cards.filter((c) => Boolean(c.portraitConfirmed)).length;
+      const portraitUnconfirmedCount = total - portraitConfirmedCount;
+      const rewriteTotalCount = cards.reduce((acc, c) => acc + (c.deep.selected === "rewrite" ? 1 : 0) + (c.ice.selected === "rewrite" ? 1 : 0), 0);
+      const modeName = currentMode === "deep" ? "熟人版（黑）" : "破冰版（白）";
+      document.getElementById("statsBadges").innerHTML = `
+        <span>当前版本：<strong>${modeName}</strong></span>
+        <span>牌堆启用：<strong>${enabledCount}</strong> / ${total} 张</span>
+        <span>已确定：<strong>${confirmedCount}</strong> / ${total} 张</span>
+        <span>立绘已审：<strong>${portraitConfirmedCount}</strong> / ${total} 张</span>
+        <span>已自定义：<strong>${customCount}</strong> 张</span>
+        <span>待全部重写：<strong>${rewriteModeCount}</strong> 张</span>
+      `;
+      const updatedPill = document.getElementById("updatedFilterPill");
+      if (updatedPill) {
+        updatedPill.textContent = `刚迭代 (${updatedModeCount})`;
+      }
+      const unconfirmedPill = document.getElementById("unconfirmedFilterPill");
+      if (unconfirmedPill) {
+        unconfirmedPill.textContent = `未确定 (${unconfirmedCount})`;
+      }
+      const confirmedPill = document.getElementById("confirmedFilterPill");
+      if (confirmedPill) {
+        confirmedPill.textContent = `已确定 (${confirmedCount})`;
+      }
+      const portraitUnconfirmedPill = document.getElementById("portraitUnconfirmedFilterPill");
+      if (portraitUnconfirmedPill) {
+        portraitUnconfirmedPill.textContent = `立绘待审 (${portraitUnconfirmedCount})`;
+      }
+      const portraitConfirmedPill = document.getElementById("portraitConfirmedFilterPill");
+      if (portraitConfirmedPill) {
+        portraitConfirmedPill.textContent = `立绘已审 (${portraitConfirmedCount})`;
+      }
+      const exportBtn = document.getElementById("exportRewriteBtn");
+      if (exportBtn) {
+        exportBtn.textContent = `待重写清单 (${rewriteTotalCount})`;
+        exportBtn.classList.toggle("btn-primary", rewriteTotalCount > 0);
+      }
+    }
+
+    function renderCards() {
+      renderStats();
+      const grid = document.getElementById("cardsGrid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = cards.filter((card) => {
+        if (currentFilter === "updated" && !card[currentMode].justUpdated) return false;
+        if (currentFilter === "confirmed" && !card[currentMode].confirmed) return false;
+        if (currentFilter === "unconfirmed" && card[currentMode].confirmed) return false;
+        if (currentFilter === "portrait-unconfirmed" && card.portraitConfirmed) return false;
+        if (currentFilter === "portrait-confirmed" && !card.portraitConfirmed) return false;
+        if (currentFilter === "enabled" && !card.enabled) return false;
+        if (currentFilter === "disabled" && card.enabled) return false;
+        if (currentFilter === "custom" && card[currentMode].selected !== "custom") return false;
+        if (currentFilter === "rewrite" && card[currentMode].selected !== "rewrite") return false;
+        if (q) {
+          const m = card[currentMode];
+          const haystack = [
+            card.name,
+            card.portraitReviewNote || "",
+            ...m.options.map((o) => `${o.name} ${o.desc}`),
+            m.custom.name,
+            m.custom.desc,
+            m.rewriteNote || ""
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">没有找到符合条件的角色卡牌，试试清空搜索词或切换筛选条件。</div>`;
+        return;
+      }
+
+      const tags = ["A", "B", "C"];
+      grid.innerHTML = filtered.map((card) => {
+        const globalIndex = cards.findIndex((c) => c.id === card.id) + 1;
+        const m = card[currentMode];
+        const isCustom = m.selected === "custom";
+        const isRewrite = m.selected === "rewrite";
+        const isEditingOpts = Boolean(m.editingOptions);
+        const isConfirmed = Boolean(m.confirmed);
+        const activeSkill = getActiveSkill(card, currentMode);
+
+        const optionsHtml = m.options.map((opt, idx) => {
+          const isSel = m.selected === idx;
+          if (isEditingOpts) {
+            return `
+              <div class="opt-item" onclick="event.stopPropagation()">
+                <div class="opt-tag">${tags[idx]}</div>
+                <div class="opt-body">
+                  <div class="custom-editor" style="margin-top:0;">
+                    <input class="custom-input" type="text" placeholder="候选 ${tags[idx]} 技能名称" value="${escapeHtml(opt.name)}" data-action="edit-opt-name" data-id="${card.id}" data-idx="${idx}" />
+                    <textarea class="custom-textarea" style="min-height:52px;" placeholder="候选 ${tags[idx]} 技能效果..." data-action="edit-opt-desc" data-id="${card.id}" data-idx="${idx}">${escapeHtml(opt.desc)}</textarea>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="opt-item ${isSel ? "selected" : ""}" data-action="select-opt" data-id="${card.id}" data-idx="${idx}">
+              <div class="opt-tag">${tags[idx]}</div>
+              <div class="opt-body">
+                <div class="opt-title">【${escapeHtml(opt.name || `未命名 ${tags[idx]}`)}】</div>
+                <div class="opt-desc">${escapeHtml(opt.desc || "（空白候选）")}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const portraitSrc = getPortraitSrc(card, true);
+        const isPortraitConfirmed = Boolean(card.portraitConfirmed);
+        const portraitNote = (card.portraitReviewNote || "").trim();
+        const avatarInner = portraitSrc
+          ? `<img src="${escapeHtml(portraitSrc)}" alt="" loading="lazy" decoding="async" />`
+          : `立绘`;
+
+        return `
+          <article class="char-card ${card.enabled ? "" : "disabled"} ${isConfirmed ? "confirmed-collapsed" : ""}" data-card-id="${card.id}">
+            <div class="char-header">
+              <div class="char-identity">
+                <span class="char-index">#${String(globalIndex).padStart(2, "0")}</span>
+                <button class="char-avatar-btn${portraitSrc ? " has-illustration" : ""}${isPortraitConfirmed ? " portrait-confirmed" : ""}" data-action="upload-avatar" data-id="${card.id}" aria-label="${escapeHtml(card.name)}立绘" title="${portraitSrc ? "查看、评审或更换立绘" : "上传立绘"}">${avatarInner}</button>
+                <input class="char-name-input" type="text" value="${escapeHtml(card.name)}" data-action="edit-name" data-id="${card.id}" aria-label="角色名" />
+              </div>
+              <div class="char-actions">
+                ${isPortraitConfirmed
+                  ? `<button class="confirm-btn portrait-review-btn is-confirmed" data-action="open-portrait-review" data-id="${card.id}" title="立绘已评审确认，点击可重新对比或修改">✓ 立绘已审</button>`
+                  : `<button class="confirm-btn portrait-review-btn is-pending" data-action="open-portrait-review" data-id="${card.id}" title="点击打开立绘对比并评审确认">立绘待审</button>`}
+                ${isConfirmed
+                  ? `<span class="custom-badge">✓ 已确定</span><button class="confirm-btn" data-action="toggle-confirm" data-id="${card.id}">点开修改</button>`
+                  : `${m.justUpdated ? `<span class="custom-badge">新候选</span>` : ""}${isCustom ? `<span class="custom-badge">自定义</span>` : ""}${isRewrite ? `<span class="custom-badge">待全部重写</span>` : ""}<button class="confirm-btn" data-action="toggle-confirm" data-id="${card.id}">✓ 已确定</button>`}
+                <label class="switch" title="是否在抽卡牌堆中启用此角色">
+                  <input type="checkbox" ${card.enabled ? "checked" : ""} data-action="toggle-enable" data-id="${card.id}" />
+                  <span class="switch-track"></span>
+                  <span>启用</span>
+                </label>
+                ${card.isUserAdded ? `<button class="icon-btn" data-action="delete-card" data-id="${card.id}" title="删除此自定义角色">🗑</button>` : ""}
+              </div>
+            </div>
+
+            ${portraitNote ? `<div class="portrait-review-note-preview" data-action="open-portrait-review" data-id="${card.id}">立绘备注：${escapeHtml(portraitNote)}</div>` : ""}
+
+            ${isConfirmed ? `
+              <div class="collapsed-summary" data-action="toggle-confirm" data-id="${card.id}" title="点击展开修改">
+                <div class="collapsed-summary-text"><strong>【${escapeHtml(activeSkill.name)}】</strong>${escapeHtml(activeSkill.desc)}</div>
+                <span class="collapsed-summary-hint">点开修改 ▾</span>
+              </div>
+            ` : `
+            <div class="options-list">
+              ${optionsHtml}
+              <div class="opt-item ${isCustom ? "selected" : ""}" data-action="select-custom" data-id="${card.id}">
+                <div class="opt-tag">✎</div>
+                <div class="opt-body">
+                  <div class="opt-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span>自定义技能</span>
+                    ${isCustom ? `<button class="mini-btn" data-action="copy-preset" data-id="${card.id}" title="把 A 的文案复制到下方微调">从备选 A 填入微调</button>` : `<span style="font-size:12px; font-weight:400; color:var(--text-muted);">点击填写你的专属技能名称与效果</span>`}
+                  </div>
+                  ${isCustom ? `
+                    <div class="custom-editor" onclick="event.stopPropagation()">
+                      <div class="custom-editor-row">
+                        <input class="custom-input" type="text" placeholder="输入自定义技能名称（如：铁索连环）" value="${escapeHtml(m.custom.name)}" data-action="edit-custom-name" data-id="${card.id}" />
+                      </div>
+                      <textarea class="custom-textarea" placeholder="输入自定义技能效果..." data-action="edit-custom-desc" data-id="${card.id}">${escapeHtml(m.custom.desc)}</textarea>
+                      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${m.options.map((o, i) => `<button class="mini-btn" data-action="fill-from-opt" data-id="${card.id}" data-idx="${i}">套用 ${tags[i]}【${escapeHtml(o.name)}】来改</button>`).join("")}
+                      </div>
+                    </div>
+                  ` : (m.custom.name || m.custom.desc ? `<div class="opt-desc">已存草稿：【${escapeHtml(m.custom.name || "未命名")}】${escapeHtml(m.custom.desc)}</div>` : "")}
+                </div>
+              </div>
+
+              <div class="opt-item ${isRewrite ? "selected" : ""}" data-action="select-rewrite" data-id="${card.id}">
+                <div class="opt-tag">↻</div>
+                <div class="opt-body">
+                  <div class="opt-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span>全部重写（三个候选都不满意）</span>
+                    <div style="display:flex; gap:6px;" onclick="event.stopPropagation()">
+                      ${isEditingOpts
+                        ? `<button class="mini-btn" data-action="clear-all-opts" data-id="${card.id}">清空 A/B/C</button><button class="mini-btn" data-action="toggle-edit-opts" data-id="${card.id}">完成编辑 A/B/C</button>`
+                        : `<button class="mini-btn" data-action="toggle-edit-opts" data-id="${card.id}">手动重写 A/B/C</button>`}
+                    </div>
+                  </div>
+                  ${isRewrite ? `
+                    <div class="custom-editor" onclick="event.stopPropagation()">
+                      <input class="custom-input" type="text" placeholder="重写方向备注（选填，如：不要猜拳 / 更狠 / 更自然）" value="${escapeHtml(m.rewriteNote || "")}" data-action="edit-rewrite-note" data-id="${card.id}" />
+                    </div>
+                  ` : `<div class="opt-desc" style="color:var(--text-muted);">点击标记为「待全部重写」（可汇总导出清单），或点右侧直接手动改写 A/B/C</div>`}
+                </div>
+              </div>
+            </div>
+            `}
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* Delegated Events on Cards Grid */
+    const gridEl = document.getElementById("cardsGrid");
+
+    gridEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const card = cards.find((c) => c.id === id);
+      if (!card) return;
+
+      if (action === "toggle-confirm") {
+        e.stopPropagation();
+        const mode = card[currentMode];
+        const selected = mode.selected === "custom" ? mode.custom : mode.options[mode.selected];
+        // Keep the published text available while its replacement is being edited.
+        mode.publishedSkill = selected?.name?.trim() && selected?.desc?.trim()
+          ? { name: selected.name, desc: selected.desc }
+          : null;
+        mode.confirmed = !mode.confirmed;
+        if (card[currentMode].confirmed) {
+          card[currentMode].justUpdated = false;
+          card[currentMode].editingOptions = false;
+        }
+        saveState();
+        renderCards();
+      } else if (action === "select-opt") {
+        const idx = Number(btn.dataset.idx);
+        card[currentMode].selected = idx;
+        card[currentMode].justUpdated = false;
+        saveState();
+        renderCards();
+      } else if (action === "select-custom") {
+        if (card[currentMode].selected !== "custom" || card[currentMode].justUpdated) {
+          card[currentMode].selected = "custom";
+          card[currentMode].justUpdated = false;
+          saveState();
+          renderCards();
+        }
+      } else if (action === "select-rewrite") {
+        if (card[currentMode].selected !== "rewrite" || card[currentMode].justUpdated) {
+          card[currentMode].selected = "rewrite";
+          card[currentMode].justUpdated = false;
+          saveState();
+          renderCards();
+        }
+      } else if (action === "toggle-edit-opts") {
+        e.stopPropagation();
+        card[currentMode].editingOptions = !card[currentMode].editingOptions;
+        saveState();
+        renderCards();
+      } else if (action === "clear-all-opts") {
+        e.stopPropagation();
+        card[currentMode].options = [
+          { name: "", desc: "" },
+          { name: "", desc: "" },
+          { name: "", desc: "" }
+        ];
+        card[currentMode].editingOptions = true;
+        saveState();
+        renderCards();
+        showToast(`已清空「${card.name}」的 A/B/C 三个候选`);
+      } else if (action === "copy-preset") {
+        e.stopPropagation();
+        const preset = card[currentMode].options[0];
+        if (preset) {
+          card[currentMode].custom = { name: preset.name, desc: preset.desc };
+          saveState();
+          renderCards();
+          showToast("已载入备选 A 文案，可直接修改");
+        }
+      } else if (action === "fill-from-opt") {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.idx);
+        const preset = card[currentMode].options[idx];
+        if (preset) {
+          card[currentMode].custom = { name: preset.name, desc: preset.desc };
+          saveState();
+          renderCards();
+          showToast(`已套用备选 ${["A", "B", "C"][idx]} 文案`);
+        }
+      } else if (action === "open-portrait-review") {
+        e.stopPropagation();
+        pendingAvatarCardId = id;
+        openPortraitPreview(card);
+      } else if (action === "upload-avatar") {
+        pendingAvatarCardId = id;
+        const portraitSrc = getPortraitSrc(card);
+        if (portraitSrc) {
+          openPortraitPreview(card);
+        } else {
+          document.getElementById("avatarFileInput").click();
+        }
+      } else if (action === "delete-card") {
+        if (confirm(`确定要删除自定义角色「${card.name}」吗？`)) {
+          cards = cards.filter((c) => c.id !== id);
+          saveState();
+          renderCards();
+          showToast(`已删除「${card.name}」`);
+        }
+      }
+    });
+
+    gridEl.addEventListener("change", (e) => {
+      const target = e.target;
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+      const card = cards.find((c) => c.id === id);
+      if (!card) return;
+
+      if (action === "toggle-enable") {
+        card.enabled = target.checked;
+        saveState();
+        renderCards();
+      }
+    });
+
+    gridEl.addEventListener("input", (e) => {
+      const target = e.target;
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+      const card = cards.find((c) => c.id === id);
+      if (!card) return;
+
+      if (action === "edit-name") {
+        card.name = target.value;
+        saveState();
+      } else if (action === "edit-custom-name") {
+        card[currentMode].custom.name = target.value;
+        saveState();
+      } else if (action === "edit-custom-desc") {
+        card[currentMode].custom.desc = target.value;
+        saveState();
+      } else if (action === "edit-rewrite-note") {
+        card[currentMode].rewriteNote = target.value;
+        saveState();
+      } else if (action === "edit-opt-name") {
+        const idx = Number(target.dataset.idx);
+        if (card[currentMode].options[idx]) {
+          card[currentMode].options[idx].name = target.value;
+          saveState();
+        }
+      } else if (action === "edit-opt-desc") {
+        const idx = Number(target.dataset.idx);
+        if (card[currentMode].options[idx]) {
+          card[currentMode].options[idx].desc = target.value;
+          saveState();
+        }
+      }
+    });
+
+    document.getElementById("portraitChoices").addEventListener("change", (event) => {
+      const radio = event.target.closest('input[name="portraitEdition"]');
+      const card = cards.find((entry) => entry.id === pendingAvatarCardId);
+      if (!radio || !card) return;
+      const valid = radio.value === "uploaded" ? Boolean(card.avatar) : PORTRAIT_EDITIONS.get(card.id)?.has(radio.value);
+      if (!valid) return;
+      card.portraitEdition = radio.value;
+      const thumbnail = document.querySelector(`[data-card-id="${CSS.escape(card.id)}"] .char-avatar-btn img`);
+      if (thumbnail) thumbnail.src = getPortraitSrc(card, true);
+      saveState();
+    });
+
+    document.getElementById("portraitEditionSwitch").addEventListener("change", (event) => {
+      const target = event.target;
+      const mode = target.value;
+      if (!mode) return;
+      cards.forEach((card) => {
+        const editions = PORTRAIT_EDITIONS.get(card.id);
+        if (!editions) return;
+        const order = Array.from(editions.keys());
+        let edition = mode;
+        if (mode === "latest") edition = order.at(-1);
+        if (mode === "previous") edition = order.at(-2) ?? order[0];
+        if (mode === "second") edition = editions.has("redraw") ? "redraw" : (order[1] ?? order[0]);
+        if (mode === "antigravity" && !editions.has(mode)) edition = editions.has("redraw") ? "redraw" : "original";
+        if (mode === "redraw" && !editions.has(mode)) edition = "original";
+        if (editions.has(edition)) card.portraitEdition = edition;
+      });
+      saveState();
+      renderCards();
+      const label = target.selectedOptions[0].textContent;
+      target.value = "";
+      showToast(label);
+    });
+
+    document.getElementById("portraitReviewNoteInput").addEventListener("input", (event) => {
+      const card = cards.find((entry) => entry.id === pendingAvatarCardId);
+      if (!card) return;
+      card.portraitReviewNote = event.target.value;
+      saveState();
+      renderCards();
+    });
+
+    function findNextUnconfirmedPortrait(afterId) {
+      if (cards.length === 0) return null;
+      const startIdx = Math.max(0, cards.findIndex((c) => c.id === afterId));
+      for (let offset = 1; offset <= cards.length; offset++) {
+        const candidate = cards[(startIdx + offset) % cards.length];
+        if (!candidate.portraitConfirmed && candidate.id !== afterId) return candidate;
+      }
+      return null;
+    }
+
+    document.getElementById("togglePortraitConfirmBtn").addEventListener("click", () => {
+      const card = cards.find((entry) => entry.id === pendingAvatarCardId);
+      if (!card) return;
+      card.portraitConfirmed = !Boolean(card.portraitConfirmed);
+      saveState();
+      renderCards();
+      openPortraitPreview(card);
+      showToast(card.portraitConfirmed ? `已确认「${card.name}」的立绘` : `已取消「${card.name}」的立绘确认`);
+    });
+
+    document.getElementById("confirmAndNextPortraitBtn").addEventListener("click", () => {
+      const card = cards.find((entry) => entry.id === pendingAvatarCardId);
+      if (!card) return;
+      card.portraitConfirmed = true;
+      saveState();
+      renderCards();
+      const nextCard = findNextUnconfirmedPortrait(card.id);
+      if (nextCard) {
+        openPortraitPreview(nextCard);
+      } else {
+        document.getElementById("portraitDialog").close();
+        showToast("全部角色立绘已评审确认！");
+      }
+    });
+
+    document.getElementById("prevPortraitBtn").addEventListener("click", () => {
+      if (cards.length === 0) return;
+      const curIdx = Math.max(0, cards.findIndex((c) => c.id === pendingAvatarCardId));
+      const prevCard = cards[(curIdx - 1 + cards.length) % cards.length];
+      openPortraitPreview(prevCard);
+    });
+
+    document.getElementById("nextUnconfirmedPortraitBtn").addEventListener("click", () => {
+      const nextCard = findNextUnconfirmedPortrait(pendingAvatarCardId);
+      if (nextCard) {
+        openPortraitPreview(nextCard);
+      } else {
+        showToast("所有角色立绘均已评审确认！");
+      }
+    });
+
+    document.getElementById("replacePortraitBtn").addEventListener("click", () => {
+      document.getElementById("portraitDialog").close();
+      document.getElementById("avatarFileInput").click();
+    });
+
+    /* Avatar upload with canvas compression */
+    document.getElementById("avatarFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file || !pendingAvatarCardId) return;
+      const card = cards.find((c) => c.id === pendingAvatarCardId);
+      if (!card) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 360;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          card.avatar = canvas.toDataURL("image/jpeg", 0.78);
+          card.portraitEdition = "uploaded";
+          saveState();
+          renderCards();
+          showToast(`已更新「${card.name}」的立绘`);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* Mode & View Switch */
+    function setMode(mode) {
+      currentMode = mode;
+      document.body.classList.toggle("mode-ice", mode === "ice");
+      document.getElementById("modeDeepBtn").classList.toggle("active", mode === "deep");
+      document.getElementById("modeIceBtn").classList.toggle("active", mode === "ice");
+      document.getElementById("brandSeal").textContent = mode === "deep" ? "酒" : "微";
+      renderCards();
+      if (currentView === "play") {
+        resetPlayDeck();
+      }
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.getElementById("viewConfigBtn").classList.toggle("view-active", view === "config");
+      document.getElementById("viewPlayBtn").classList.toggle("view-active", view === "play");
+      document.getElementById("configView").classList.toggle("hidden", view !== "config");
+      document.getElementById("playView").classList.toggle("active", view === "play");
+      if (view === "play") {
+        resetPlayDeck();
+      }
+    }
+
+    document.getElementById("modeDeepBtn").addEventListener("click", () => setMode("deep"));
+    document.getElementById("modeIceBtn").addEventListener("click", () => setMode("ice"));
+    document.getElementById("viewConfigBtn").addEventListener("click", () => setView("config"));
+    document.getElementById("viewPlayBtn").addEventListener("click", () => setView("play"));
+
+    /* Search & Filters */
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    document.querySelectorAll(".pill[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".pill[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCards();
+      });
+    });
+
+    /* Play / Draw Logic */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function resetPlayDeck() {
+      const enabled = cards.filter((c) => c.enabled);
+      playDeck = shuffle(enabled);
+      playHistory = [];
+      isCardFlipped = false;
+      document.getElementById("playingCard").classList.remove("flipped");
+      document.getElementById("playModeLabel").textContent = currentMode === "deep" ? "熟人版（黑）" : "破冰版（白）";
+      document.getElementById("backEmblem").textContent = currentMode === "deep" ? "酒" : "冰";
+      updatePlayStats();
+      renderPlayHistory();
+    }
+
+    function updatePlayStats() {
+      const enabledTotal = cards.filter((c) => c.enabled).length;
+      document.getElementById("deckTotalCount").textContent = enabledTotal;
+      document.getElementById("deckRemainCount").textContent = playDeck.length;
+    }
+
+    function renderPlayHistory() {
+      const list = document.getElementById("historyList");
+      document.getElementById("historyCount").textContent = `${playHistory.length} 张`;
+      if (playHistory.length === 0) {
+        list.innerHTML = `<div style="color: var(--text-dim); font-size: 13px; text-align: center; padding: 24px 0;">点击左侧牌背开始抽第一张牌</div>`;
+        return;
+      }
+      list.innerHTML = playHistory.map((item, idx) => `
+        <div class="history-item">
+          <div class="history-item-head">
+            <span>#${playHistory.length - idx} ${escapeHtml(item.cardName)}</span>
+            <span>【${escapeHtml(item.skillName)}】</span>
+          </div>
+          <div class="history-item-desc">${escapeHtml(item.skillDesc)}</div>
+        </div>
+      `).join("");
+    }
+
+    function drawCard() {
+      const enabled = cards.filter((c) => c.enabled);
+      if (enabled.length === 0) {
+        showToast("请先在设计台至少启用 1 张角色卡！");
+        return;
+      }
+
+      if (playDeck.length === 0) {
+        playDeck = shuffle(enabled);
+        showToast("牌堆已抽空，自动重新洗牌！");
+      }
+
+      const cardEl = document.getElementById("playingCard");
+      const nextCard = playDeck.pop();
+      const skill = getActiveSkill(nextCard, currentMode);
+
+      const reveal = () => {
+        document.getElementById("frontName").textContent = nextCard.name || "未命名";
+        document.getElementById("frontSeal").textContent = currentMode === "deep" ? "熟人局" : "破冰局";
+        document.getElementById("frontSkillName").textContent = `【${skill.name}】`;
+        document.getElementById("frontSkillDesc").textContent = skill.desc;
+
+        const portraitEl = document.getElementById("frontPortrait");
+        const portraitSrc = getPortraitSrc(nextCard);
+        portraitEl.classList.toggle("has-illustration", Boolean(portraitSrc));
+        if (portraitSrc) {
+          const safeSrc = escapeHtml(portraitSrc);
+          portraitEl.innerHTML = `
+            <img class="portrait-backdrop" src="${safeSrc}" alt="" aria-hidden="true" />
+            <img class="portrait-art" src="${safeSrc}" alt="${escapeHtml(nextCard.name)}立绘" />
+          `;
+        } else {
+          const lastChar = (nextCard.name || "将").slice(-1);
+          portraitEl.innerHTML = `
+            <div class="portrait-watermark">${escapeHtml(lastChar)}</div>
+            <div class="portrait-note">立绘预留位 · ${escapeHtml(nextCard.name)}</div>
+          `;
+        }
+
+        playHistory.unshift({
+          cardName: nextCard.name,
+          skillName: skill.name,
+          skillDesc: skill.desc
+        });
+
+        updatePlayStats();
+        renderPlayHistory();
+        cardEl.classList.add("flipped");
+        isCardFlipped = true;
+      };
+
+      if (isCardFlipped) {
+        cardEl.classList.remove("flipped");
+        setTimeout(reveal, 240);
+      } else {
+        reveal();
+      }
+    }
+
+    document.getElementById("cardScene").addEventListener("click", drawCard);
+    document.getElementById("drawNextBtn").addEventListener("click", drawCard);
+    document.getElementById("reshuffleBtn").addEventListener("click", () => {
+      resetPlayDeck();
+      showToast("已重新洗牌");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (currentView !== "play") return;
+      if (e.code === "Space" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        drawCard();
+      }
+    });
+
+    /* Modals */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
+    /* Export Markdown */
+    function generateMarkdown(scope) {
+      const activeCards = cards.filter((c) => c.enabled);
+      const safe = (s) => String(s || "").replace(/\|/g, "｜").replace(/\n+/g, " ");
+
+      if (scope === "both") {
+        const lines = [
+          "# 《三国喝酒牌》双版本最终定稿表",
+          "",
+          `> 共 ${activeCards.length} 张启用卡牌（全员纯即时结算，无留手、无阵营字段）`,
+          "",
+          "| 序号 | 角色 | 深度版技能（熟人局） | 破冰版技能（微醺社交局） |",
+          "| :---: | :--- | :--- | :--- |"
+        ];
+        activeCards.forEach((c, i) => {
+          const d = getActiveSkill(c, "deep");
+          const p = getActiveSkill(c, "ice");
+          lines.push(`| ${i + 1} | **${safe(c.name)}** | **【${safe(d.name)}】**：${safe(d.desc)} | **【${safe(p.name)}】**：${safe(p.desc)} |`);
+        });
+        return lines.join("\n");
+      } else {
+        const title = currentMode === "deep" ? "深度版（熟人局）" : "破冰版（微醺社交局）";
+        const lines = [
+          `# 《三国喝酒牌》${title} 定稿表`,
+          "",
+          `> 共 ${activeCards.length} 张启用卡牌`,
+          "",
+          "| 序号 | 角色 | 技能名称 | 技能效果 |",
+          "| :---: | :--- | :--- | :--- |"
+        ];
+        activeCards.forEach((c, i) => {
+          const s = getActiveSkill(c, currentMode);
+          lines.push(`| ${i + 1} | **${safe(c.name)}** | **${safe(s.name)}** | ${safe(s.desc)} |`);
+        });
+        return lines.join("\n");
+      }
+    }
+
+    function refreshMdOutput() {
+      document.getElementById("mdOutput").value = generateMarkdown(mdScope);
+    }
+
+    document.getElementById("exportMdBtn").addEventListener("click", () => {
+      refreshMdOutput();
+      openModal("mdModal");
+    });
+
+    document.querySelectorAll("#mdModal [data-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mdScope = btn.dataset.scope;
+        document.querySelectorAll("#mdModal [data-scope]").forEach((b) => b.classList.toggle("active", b === btn));
+        refreshMdOutput();
+      });
+    });
+
+    document.getElementById("copyMdBtn").addEventListener("click", async () => {
+      const text = document.getElementById("mdOutput").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已复制到剪贴板！");
+      } catch (e) {
+        document.getElementById("mdOutput").select();
+        document.execCommand("copy");
+        showToast("已复制到剪贴板！");
+      }
+    });
+
+    document.getElementById("downloadMdBtn").addEventListener("click", () => {
+      const text = document.getElementById("mdOutput").value;
+      const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `三国喝酒牌_定稿_${mdScope === "both" ? "双版本" : currentMode}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已开始下载 Markdown 文件");
+    });
+
+    /* Add Character */
+    document.getElementById("addCharBtn").addEventListener("click", () => {
+      document.getElementById("newCharName").value = "";
+      document.getElementById("newDeepName").value = "";
+      document.getElementById("newDeepDesc").value = "";
+      document.getElementById("newIceName").value = "";
+      document.getElementById("newIceDesc").value = "";
+      openModal("addModal");
+      setTimeout(() => document.getElementById("newCharName").focus(), 50);
+    });
+
+    document.getElementById("confirmAddCharBtn").addEventListener("click", () => {
+      const name = document.getElementById("newCharName").value.trim();
+      if (!name) {
+        showToast("请先输入角色名称");
+        return;
+      }
+      const deepName = document.getElementById("newDeepName").value.trim() || "专属技能";
+      const deepDesc = document.getElementById("newDeepDesc").value.trim() || "请补充深度版技能效果。";
+      const iceName = document.getElementById("newIceName").value.trim() || "微醺互动";
+      const iceDesc = document.getElementById("newIceDesc").value.trim() || "请补充破冰版技能效果。";
+
+      const newCard = {
+        id: "custom_" + Date.now(),
+        name,
+        enabled: true,
+        avatar: "",
+        isUserAdded: true,
+        deep: {
+          options: [
+            { name: deepName, desc: deepDesc },
+            { name: "备用技能 B", desc: "可切换到自定义自由填写。" },
+            { name: "备用技能 C", desc: "可切换到自定义自由填写。" }
+          ],
+          selected: "custom",
+          custom: { name: deepName, desc: deepDesc },
+          confirmed: false
+        },
+        ice: {
+          options: [
+            { name: iceName, desc: iceDesc },
+            { name: "备用技能 B", desc: "可切换到自定义自由填写。" },
+            { name: "备用技能 C", desc: "可切换到自定义自由填写。" }
+          ],
+          selected: "custom",
+          custom: { name: iceName, desc: iceDesc },
+          confirmed: false
+        }
+      };
+
+      cards.unshift(newCard);
+      saveState();
+      renderCards();
+      closeModal("addModal");
+      showToast(`已新增角色「${name}」`);
+    });
+
+    /* Export Rewrite List */
+    function generateRewriteList() {
+      const deepRewrites = cards.filter((c) => c.deep.selected === "rewrite");
+      const iceRewrites = cards.filter((c) => c.ice.selected === "rewrite");
+
+      if (deepRewrites.length === 0 && iceRewrites.length === 0) {
+        return "目前还没有标记为「全部重写」的角色。\n\n在任意角色卡片底部点击「↻ 全部重写（三个候选都不满意）」即可加入此清单。";
+      }
+
+      const lines = ["以下角色的三个候选需要全部重写：", ""];
+      if (deepRewrites.length > 0) {
+        lines.push("## 熟人版（黑）");
+        deepRewrites.forEach((c) => {
+          const note = (c.deep.rewriteNote || "").trim();
+          lines.push(`- **${c.name}**${note ? `（要求：${note}）` : ""}`);
+        });
+        lines.push("");
+      }
+      if (iceRewrites.length > 0) {
+        lines.push("## 破冰版（白）");
+        iceRewrites.forEach((c) => {
+          const note = (c.ice.rewriteNote || "").trim();
+          lines.push(`- **${c.name}**${note ? `（要求：${note}）` : ""}`);
+        });
+        lines.push("");
+      }
+      return lines.join("\n").trim();
+    }
+
+    document.getElementById("exportRewriteBtn").addEventListener("click", () => {
+      document.getElementById("rewriteListOutput").value = generateRewriteList();
+      openModal("rewriteListModal");
+    });
+
+    document.getElementById("copyRewriteListBtn").addEventListener("click", async () => {
+      const text = document.getElementById("rewriteListOutput").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已复制待重写清单！");
+      } catch (e) {
+        document.getElementById("rewriteListOutput").select();
+        document.execCommand("copy");
+        showToast("已复制待重写清单！");
+      }
+    });
+
+    /* Reset Default */
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("确定要重置所有选择、自定义技能和新增角色，恢复默认的 40 张卡牌吗？")) {
+        cards = buildInitialState();
+        saveState();
+        renderCards();
+        showToast("已恢复默认 40 张卡牌");
+      }
+    });
+
+    function updateTopbarHeight() {
+      const topbar = document.querySelector(".topbar");
+      if (!topbar) return;
+      document.documentElement.style.setProperty("--topbar-h", `${topbar.offsetHeight}px`);
+    }
+
+    const topbarEl = document.querySelector(".topbar");
+    if (topbarEl && typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(updateTopbarHeight).observe(topbarEl);
+    }
+    window.addEventListener("resize", updateTopbarHeight);
+    updateTopbarHeight();
+
+    // Initial render & sync with local file
+    syncFromLocalFile();
+  </script>
+</body>
+</html>

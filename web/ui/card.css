@@ -1,0 +1,72 @@
+.card-art, .card-frame, .card-pennant { position: absolute; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.card-art { inset: 2.4%; width: 95.2%; height: 95.2%; object-fit: cover; object-position: center 43%; border-radius: 3.5% / 2.4%; }
+.card-frame { inset: 0; width: 100%; height: 100%; }
+[data-faction="魏"] { --faction-color: #293E68; --faction-seal: #435B7C; }
+[data-faction="蜀"] { --faction-color: #92352D; --faction-seal: #65292B; }
+[data-faction="吴"] { --faction-color: #214E37; --faction-seal: #3D614D; }
+[data-faction="群"] { --faction-color: #70506E; --faction-seal: #503850; }
+/* The 149 × 426 cutout sits at (53, 38) on a 900 × 1350 card frame. */
+.card-pennant {
+  left: 5.88889%; top: 2.81481%; width: 16.55556%; height: 31.55556%;
+  --weave: url('/sanguo-portraits/pennant-weave.webp');
+  background: var(--weave) center / 100% 100% no-repeat,
+    radial-gradient(ellipse 24% 8.7% at 49.46% 16.87%,
+      var(--faction-seal, #503850) 96%, var(--faction-color, #70506E) 100%);
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--weave) center / 100% 100% no-repeat;
+  mask: var(--weave) center / 100% 100% no-repeat;
+}
+.faction, .character {
+  position: absolute;
+  left: 8.6%;
+  width: 10.5%;
+  text-align: center;
+  color: #ffe6af;
+  font-family: var(--serif);
+  text-shadow: 0 1px 1px #53190b, 0 2px 3px #281204;
+}
+.faction { top: 5.8%; font-size: clamp(.8rem, calc(var(--card-width) / 20), 1.05rem); line-height: 1.25; }
+.character {
+  top: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .04em;
+  margin: 0;
+  font-size: clamp(1.15rem, calc(var(--card-width) / 12.5), 1.75rem);
+  font-weight: 900;
+  line-height: 1.02;
+}
+.character.long-name { font-size: clamp(1.05rem, calc(var(--card-width) / 15.5), 1.44rem); }
+.rule {
+  position: absolute;
+  inset-inline: 6%;
+  bottom: 4.7%;
+  min-height: calc(3 * 1.4em + 1.7rem);
+  padding: 1rem .65rem .55rem;
+  border: 1px solid #b78f54ad;
+  border-radius: .32rem;
+  background: linear-gradient(120deg, #101a16f4, #151914ec 63%, #171a15f0);
+  box-shadow: inset 0 0 0 2px #b78f5424, 0 3px 8px #170e07a6;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.rule-title {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(78%, 12rem);
+  min-height: 1.85rem;
+  margin: 0;
+  padding: .1rem .9rem .2rem;
+  transform: translate(-50%, -51%);
+  background: url('/sanguo-portraits/card-plaque.webp') center / 100% 100% no-repeat;
+  color: #ffdda2;
+  font: 800 .96rem/1.12 var(--serif);
+  text-align: center;
+  text-shadow: 0 1px 2px #53190b;
+}
+.rule-text { margin: 0; line-break: strict; overflow-wrap: anywhere; }
+

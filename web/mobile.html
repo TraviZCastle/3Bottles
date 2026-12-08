@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141a15">
+  <title>三国酒令</title>
+  <link rel="preload" as="image" href="/sanguo-portraits/card-back.webp">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3e4c5;
+      --gold: #c5a575;
+      --deep-gold: #977247;
+      --gold-line: #a8824d59;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #141a15;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 80%, #443020 0, transparent 49%),
+        radial-gradient(ellipse at 50% 32%, #2b382a 0, #141a15 56%, #101510 100%);
+    }
+    button { border: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible { outline: 2px solid #ffe0a1; outline-offset: 4px; }
+    button:disabled { cursor: default; }
+
+    .game {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --card-width: min(calc(100vw - 3.5rem), 21.25rem, max(13rem, calc((100svh - 13.125rem - var(--safe-top) - var(--safe-bottom)) / 1.5)));
+      display: grid;
+      grid-template-rows: auto minmax(calc(var(--card-width) * 1.5 + 2rem), 1fr) auto;
+      width: min(100%, 29rem);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin-inline: auto;
+      padding: max(1.25rem, var(--safe-top)) max(1.5rem, env(safe-area-inset-right, 0px)) calc(1.25rem + var(--safe-bottom)) max(1.5rem, env(safe-area-inset-left, 0px));
+      position: relative;
+      isolation: isolate;
+    }
+
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; border-bottom: 1px solid var(--gold-line); }
+    .wordmark { margin: 0; font: 800 1.4rem/1.2 var(--serif); letter-spacing: .14em; white-space: nowrap; }
+    .wordmark::before {
+      content: "";
+      display: inline-block;
+      vertical-align: .19em;
+      width: .53em;
+      height: .53em;
+      margin-inline: .18em .58em;
+      background: #a94834;
+      border: 1px solid #c77d55;
+      box-shadow: inset 0 0 0 2px #35291e, 0 0 12px #ab503e55;
+      transform: rotate(45deg);
+    }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 2.875rem;
+      height: 2.875rem;
+      border-radius: .625rem;
+      background: transparent;
+      color: #ddbd88;
+    }
+    .icon-button:active { background: #c5a57520; }
+    .settings-link { text-decoration: none; font: 1.6rem/1 var(--sans); }
+
+    .stage { display: grid; place-items: center; position: relative; min-width: 0; isolation: isolate; }
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: .75rem 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 50% 51%, #8b774b29, transparent 68%),
+        repeating-linear-gradient(124deg, transparent 0 5px, #eed0a006 6px, transparent 7px 13px);
+      border: 1px solid #ad8b591f;
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: .4rem;
+      mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+      pointer-events: none;
+    }
+    .ring {
+      position: absolute;
+      z-index: -1;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid #b7996052;
+      box-shadow: inset 0 0 0 .5rem #141a151e, inset 0 0 0 calc(.5rem + 1px) #b799602e;
+      pointer-events: none;
+    }
+    .ring::before {
+      content: "";
+      position: absolute;
+      inset: .75rem;
+      border-radius: inherit;
+      background: repeating-conic-gradient(from -1deg, #b7996062 0 1deg, transparent 1deg 6deg);
+      mask-image: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    }
+    .ring::after { content: ""; position: absolute; inset: 13%; border: 1px solid #b7996030; border-radius: inherit; }
+    .table-mark { position: absolute; width: .55rem; height: .55rem; transform: rotate(45deg); border: 1px solid #b7996094; pointer-events: none; }
+    .table-mark.top { top: 4%; }
+    .table-mark.bottom { bottom: 4%; }
+
+    .fan {
+      --back-width: calc(var(--card-width) * .72);
+      position: relative;
+      width: var(--back-width);
+      aspect-ratio: 2 / 3;
+      transform: translateY(-.55rem);
+    }
+    .back-art { background: #152016 url('/sanguo-portraits/card-back.webp') center / 100% 100% no-repeat; }
+    .fan-card {
+      --x: 0%;
+      --y: 0px;
+      --angle: 0deg;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      border-radius: 5.2% / 3.5%;
+      box-shadow: 0 .7rem 1.35rem #090b07a8, 0 0 0 1px #c5975b65;
+      transform: translate(var(--x), calc(var(--y) + var(--pull, 0px))) rotate(var(--angle));
+      transition: transform 170ms ease-out, filter 170ms ease-out;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .fan-card.side { --y: 1.05rem; filter: brightness(.78); }
+    .fan-card.left { --x: -16%; --angle: -9deg; }
+    .fan-card.right { --x: 16%; --angle: 9deg; }
+    .fan-card:focus-visible { z-index: 2; }
+    .fan-card:active, .fan-card.dragging { z-index: 3; filter: brightness(1.11); }
+    .fan-card.dragging { transition: filter 150ms ease; }
+    @media (hover: hover) and (pointer: fine) {
+      .fan-card:hover { --pull: -.5rem; filter: brightness(1.12); }
+      .fan-card.side:hover { --pull: 0px; }
+      .icon-button:hover { background: #c5a57515; }
+    }
+
+    .reading {
+      display: grid;
+      place-items: center;
+      width: var(--card-width);
+      aspect-ratio: 2 / 3;
+      perspective: 65rem;
+      touch-action: pinch-zoom;
+      --drag-x: 0px;
+      --drag-y: 0px;
+      transform: translate(var(--drag-x), var(--drag-y));
+      transition: transform 200ms ease-out;
+    }
+    .reading.dragging { transition: none; }
+    .card-shell, .turn, .face { position: absolute; inset: 0; border-radius: 5.2% / 3.5%; }
+    .card-shell { box-shadow: 0 1.1rem 2.8rem #060805bb; }
+    .turn { transform-style: preserve-3d; transform: rotateY(180deg); }
+    .turn.flipping { animation: flip-card 650ms cubic-bezier(.25,.62,.3,1) both; }
+    @keyframes flip-card {
+      0% { transform: translateY(1rem) rotateY(0) scale(.83); }
+      48% { transform: translateY(-.65rem) rotateY(92deg) scale(1.02); }
+      100% { transform: rotateY(180deg); }
+    }
+    .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .front { transform: rotateY(180deg); background: #18251b; }
+    .dock { padding-top: .55rem; }
+    .actions { display: flex; gap: .65rem; align-items: center; }
+    .primary {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.55rem;
+      padding: .5rem 1rem;
+      border: 1px solid #c8915c;
+      border-radius: .48rem;
+      background: linear-gradient(180deg, #943e2d, #72291e);
+      box-shadow: inset 0 0 0 2px #4319139c, inset 0 0 0 3px #d5956555, 0 .4rem 1.7rem #0b0b08a0;
+      color: #ffebc5;
+      font: 800 1.15rem var(--serif);
+      letter-spacing: .13em;
+      text-shadow: 0 1px 1px #48150d;
+    }
+    .primary:active { background: #a34b35; }
+    .primary:disabled { background: #47271d; color: #e4c49c; }
+    .return-home {
+      flex: 0 0 auto;
+      min-height: 3.55rem;
+      padding: .5rem .9rem;
+      border: 1px solid #aa875671;
+      border-radius: .48rem;
+      background: #241e15;
+      color: #e5c18a;
+      font-size: .94rem;
+      white-space: nowrap;
+    }
+    .return-home:active { background: #533a24; }
+    .remaining {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: .65rem;
+      min-height: 1.3rem;
+      margin: .65rem 0 0;
+      color: #d6b989;
+      font-size: .875rem;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+    .remaining:not(:empty)::before, .remaining:not(:empty)::after { content: ""; width: 1.25rem; height: 1px; background: var(--gold-line); }
+    .status { margin: 0 1rem; color: var(--ink); text-align: center; line-height: 1.5; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (max-height: 740px) {
+      .game { padding-top: max(.65rem, var(--safe-top)); padding-bottom: calc(.75rem + var(--safe-bottom)); }
+      .header { min-height: 3rem; }
+      .table-mark.top { top: 2%; }
+      .table-mark.bottom { bottom: 2%; }
+    }
+    @media (orientation: landscape) and (max-height: 34rem) and (min-width: 37rem) {
+      .game {
+        --card-width: min(16rem, max(11rem, calc((100svh - 4rem) / 1.5)));
+        width: min(100%, 54rem);
+        column-gap: 1.4rem;
+        grid-template: auto 1fr auto / minmax(0, 1.05fr) minmax(0, .95fr);
+      }
+      .header { grid-area: 1 / 2; }
+      .stage { grid-area: 1 / 1 / 4 / 2; min-height: calc(var(--card-width) * 1.5 + .25rem); }
+      .ring { width: min(100%, calc(var(--card-width) * 1.35)); }
+      .dock { grid-area: 3 / 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/sanguo-ui/card.css">
+</head>
+<body>
+  <main class="game">
+    <header class="header">
+      <h1 class="wordmark">三国酒令</h1>
+      <a class="icon-button settings-link" href="/settings" aria-label="设置" title="设置"><span aria-hidden="true">⚙︎</span></a>
+    </header>
+
+    <section class="stage" aria-label="牌桌">
+      <div class="ring" aria-hidden="true"></div>
+      <span class="table-mark top" aria-hidden="true"></span>
+      <span class="table-mark bottom" aria-hidden="true"></span>
+      <p class="status" id="deck-status" role="status">洗牌中…</p>
+
+      <div class="fan" id="fan" hidden>
+        <button class="fan-card side left back-art" type="button" aria-label="抽左边的牌" data-pick="1"></button>
+        <button class="fan-card side right back-art" type="button" aria-label="抽右边的牌" data-pick="2"></button>
+        <button class="fan-card back-art" type="button" aria-label="抽中间的牌" data-pick="0"></button>
+      </div>
+
+      <article class="reading" id="reading" aria-labelledby="character skill" hidden>
+        <div class="card-shell">
+          <div class="turn" id="turn">
+            <div class="face back-art" aria-hidden="true"></div>
+            <div class="face front">
+              <img class="card-art" id="portrait" alt="" draggable="false" hidden>
+              <img class="card-frame" src="/sanguo-portraits/card-frame.webp" alt="" draggable="false">
+              <span class="card-pennant" aria-hidden="true"></span>
+              <span class="faction" id="faction" aria-hidden="true"></span>
+              <h2 class="character" id="character"></h2>
+              <div class="rule">
+                <h3 class="rule-title" id="skill"></h3>
+                <p class="rule-text" id="rule"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <span class="sr-only" id="announcement" role="status"></span>
+    </section>
+
+    <footer class="dock">
+      <div class="actions">
+        <button class="primary" id="primary" type="button" disabled>抽一张</button>
+        <button class="return-home" id="return-home" type="button" hidden>返回主页</button>
+      </div>
+      <p class="remaining" id="remaining"></p>
+    </footer>
+  </main>
+
+
+
+  <script src="/sanguo-ui/card.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const storageKey = 'sanguo-mobile-round-v1';
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const fan = $('fan');
+    const fanCards = Array.from(fan.querySelectorAll('button'));
+    const reading = $('reading');
+    const turn = $('turn');
+    const portrait = $('portrait');
+    const primary = $('primary');
+    const returnHome = $('return-home');
+    let cards = new Map();
+    let latestCards = new Map();
+    let deckVersion = '';
+    let receivedDeck = false;
+    let syncRequest = null;
+    let syncTimer;
+    let deck = [];
+    let drawn = [];
+    let current = null;
+    let loading = true;
+    let loadFailed = false;
+    let flipping = false;
+    let flipTimer;
+    const warmed = new Set();
+
+    function configuredCards(records) {
+      const result = new Map();
+      for (const record of records) {
+        if (!record?.deep || !record.id || !record.name) continue;
+        const card = CardFace.fromRecord(record);
+        if (card.enabled && card.published?.name?.trim() && card.published.desc?.trim()) {
+          result.set(card.id, { name: card.name, faction: card.faction, image: card.image,
+            skill: card.published.name.trim(), rule: card.published.desc.trim() });
+        }
+      }
+      return result;
+    }
+
+    function saveRound() {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify({ deck, drawn, current }));
+      } catch {
+        // The current tab can still play when browser storage is unavailable.
+      }
+    }
+
+    function restoreRound() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey));
+        if (!Array.isArray(saved?.deck) || !Array.isArray(saved.drawn)) return false;
+        const ids = [...saved.deck, ...saved.drawn];
+        if (ids.length !== cards.size || new Set(ids).size !== ids.length || !ids.every((id) => cards.has(id))) return false;
+        deck = saved.deck;
+        drawn = saved.drawn;
+        current = saved.current && drawn.includes(saved.current) ? saved.current : null;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function shuffle() {
+      cards = new Map(latestCards);
+      deck = Array.from(cards.keys());
+      for (let index = deck.length - 1; index > 0; index -= 1) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [deck[index], deck[other]] = [deck[other], deck[index]];
+      }
+      drawn = [];
+      current = null;
+      saveRound();
+      render();
+    }
+
+    function render() {
+      const status = $('deck-status');
+      const available = !loading && !loadFailed && cards.size > 0;
+      const showFan = available && !current && deck.length > 0;
+      fan.hidden = !showFan;
+      reading.hidden = !current;
+      status.hidden = showFan || Boolean(current);
+      status.textContent = loading ? '洗牌中…' : loadFailed ? '牌组载入失败' : cards.size ? '本局抽完' : '暂无可抽的牌';
+      for (const button of fanCards) button.hidden = Number(button.dataset.pick) >= deck.length;
+
+      $('remaining').textContent = available && !(!current && !deck.length) ? `余 ${deck.length} 张` : '';
+      primary.disabled = loading || flipping || (!available && !loadFailed);
+      primary.textContent = loadFailed ? '重试' : !deck.length && available ? '重新洗牌' : current ? '再抽一张' : '抽一张';
+      returnHome.hidden = !current;
+      returnHome.disabled = flipping;
+      warmUpcomingPortraits();
+    }
+
+    function warmUpcomingPortraits() {
+      for (const id of deck.slice(0, 3)) {
+        const url = cards.get(id).image;
+        if (!url || warmed.has(url)) continue;
+        warmed.add(url);
+        const img = new Image();
+        img.src = url;
+      }
+    }
+
+    function showCard(card) {
+      CardFace.paint(document.querySelector('.front'), card, { name: card.skill, desc: card.rule });
+    }
+
+    function finishFlip() {
+      if (!flipping) return;
+      clearTimeout(flipTimer);
+      flipping = false;
+      turn.classList.remove('flipping');
+      const card = cards.get(current);
+      render();
+      $('announcement').textContent = `${card.name}，${card.skill}。${card.rule}`;
+      if (document.activeElement === document.body) primary.focus({ preventScroll: true });
+    }
+
+    function draw(pick = 0) {
+      if (flipping || !deck[pick]) return;
+      [current] = deck.splice(pick, 1);
+      drawn.push(current);
+      saveRound();
+      showCard(cards.get(current));
+      flipping = true;
+      render();
+      if (reduceMotion.matches) {
+        finishFlip();
+      } else {
+        turn.classList.add('flipping');
+        flipTimer = setTimeout(finishFlip, 720);
+      }
+    }
+
+    function returnToDeck() {
+      if (flipping || !current) return;
+      const returnHadFocus = document.activeElement === returnHome;
+      current = null;
+      saveRound();
+      render();
+      if (returnHadFocus) primary.focus({ preventScroll: true });
+    }
+
+    function handleSwipe(element, { move, end }) {
+      let start = null;
+      element.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        element.setPointerCapture(event.pointerId);
+      });
+      element.addEventListener('pointermove', (event) => {
+        if (start?.id !== event.pointerId) return;
+        move(event.clientX - start.x, event.clientY - start.y);
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        element.addEventListener(type, (event) => {
+          if (start?.id !== event.pointerId) return;
+          const completed = type === 'pointerup';
+          const dx = event.clientX - start.x;
+          const dy = event.clientY - start.y;
+          start = null;
+          end(dx, dy, completed);
+        });
+      }
+    }
+
+    for (const button of fanCards) {
+      const pick = Number(button.dataset.pick);
+      let suppressClick = false;
+      button.addEventListener('pointerdown', () => { suppressClick = false; });
+      button.addEventListener('click', (event) => {
+        if (!suppressClick || event.detail === 0) draw(pick);
+      });
+      handleSwipe(button, {
+        move(dx, dy) {
+          if (dy < -5 && Math.abs(dy) > Math.abs(dx)) {
+            button.classList.add('dragging');
+            button.style.setProperty('--pull', `${Math.max(-110, dy)}px`);
+          }
+        },
+        end(dx, dy, completed) {
+          if (completed) suppressClick = Math.hypot(dx, dy) > 10;
+          button.classList.remove('dragging');
+          button.style.removeProperty('--pull');
+          if (completed && dy < -48 && -dy > Math.abs(dx)) draw(pick);
+        },
+      });
+    }
+
+    handleSwipe(reading, {
+      move(dx, dy) {
+        if (flipping || Math.max(Math.abs(dx), -dy) < 8) return;
+        reading.classList.add('dragging');
+        reading.style.setProperty('--drag-x', `${dx * .45}px`);
+        reading.style.setProperty('--drag-y', `${Math.max(-102, Math.min(0, dy * .45))}px`);
+      },
+      end(dx, dy, completed) {
+        reading.classList.remove('dragging');
+        reading.style.removeProperty('--drag-x');
+        reading.style.removeProperty('--drag-y');
+        if (completed && (Math.abs(dx) > 96 || dy < -82)) returnToDeck();
+      },
+    });
+
+    function applyDeck(records) {
+      latestCards = configuredCards(records);
+      loading = false;
+      loadFailed = false;
+      if (!receivedDeck) {
+        receivedDeck = true;
+        cards = new Map(latestCards);
+        if (!restoreRound()) return shuffle();
+      } else if (!cards.size && latestCards.size) {
+        return shuffle();
+      } else {
+        // The roster belongs to this round. Skill text belongs to the latest publication.
+        for (const [id, card] of latestCards) {
+          if (cards.has(id)) cards.set(id, card);
+        }
+      }
+      if (current) showCard(cards.get(current));
+      render();
+    }
+
+    const OVERRIDE_KEY = 'sanguo-skill-overrides-v1';
+    function mergeLocalOverrides(records) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(OVERRIDE_KEY) || '{}');
+        if (!saved || typeof saved !== 'object') return records;
+        return records.map((record) => {
+          const patch = saved[record?.id];
+          if (!patch || !record.deep) return record;
+          return { ...record, deep: { ...record.deep, ...patch } };
+        });
+      } catch {
+        return records;
+      }
+    }
+
+    let watchSupported = location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.port === '8765';
+
+    async function loadDeck() {
+      clearTimeout(syncTimer);
+      if (document.hidden || syncRequest) return;
+      const controller = new AbortController();
+      syncRequest = controller;
+      const watch = Boolean(deckVersion) && watchSupported;
+      const timeout = setTimeout(() => controller.abort(), watch ? 28000 : 6000);
+      const startedAt = Date.now();
+      let delay = watchSupported ? 1500 : 0;
+      try {
+        const response = await fetch(watch ? '/api/cards?watch=1' : '/api/cards', {
+          cache: 'no-store',
+          headers: watch ? { 'If-None-Match': deckVersion } : {},
+          signal: controller.signal,
+        });
+        if (response.status !== 304) {
+          if (!response.ok) throw new Error(`Deck request failed: ${response.status}`);
+          applyDeck(mergeLocalOverrides(await response.json()));
+          deckVersion = response.headers.get('ETag') || '';
+        }
+        // Only loop fast if a live watch server actually held the connection.
+        if (watch && Date.now() - startedAt < 1000) {
+          watchSupported = false;
+          delay = 0;
+        } else if (deckVersion && watchSupported) {
+          delay = 50;
+        }
+      } catch {
+        if (!receivedDeck && !document.hidden) {
+          loading = false;
+          loadFailed = true;
+          render();
+        }
+      } finally {
+        clearTimeout(timeout);
+        syncRequest = null;
+        if (!document.hidden && delay > 0) syncTimer = setTimeout(loadDeck, delay);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearTimeout(syncTimer);
+        syncRequest?.abort();
+      } else {
+        loadDeck();
+      }
+    });
+    window.addEventListener('online', loadDeck);
+
+    portrait.addEventListener('error', () => { portrait.hidden = true; });
+    turn.addEventListener('animationend', finishFlip);
+    returnHome.addEventListener('click', returnToDeck);
+    primary.addEventListener('click', () => {
+      if (loadFailed) loadDeck();
+      else if (!deck.length) shuffle();
+      else draw();
+    });
+    loadDeck();
+  </script>
+</body>
+</html>

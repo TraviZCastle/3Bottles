@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141a15">
+  <title>角色设置 · 三国酒令</title>
+  <link rel="stylesheet" href="/sanguo-ui/card.css">
+  <link rel="stylesheet" href="/sanguo-ui/settings.css">
+  <script defer src="/sanguo-ui/card.js"></script>
+  <script defer src="/sanguo-ui/settings.js"></script>
+</head>
+<body>
+  <section class="auth-gate" id="auth-gate" aria-labelledby="auth-title">
+    <form class="auth-card" id="auth-form" novalidate>
+      <h1 class="auth-title" id="auth-title">进入后台</h1>
+      <p class="auth-hint">密码提示：2<sup>10</sup></p>
+      <label class="field auth-field">
+        <span class="sr-only">后台密码</span>
+        <input id="auth-password" type="password" inputmode="numeric" autocomplete="off" placeholder="请输入密码" required>
+      </label>
+      <p class="auth-error" id="auth-error" role="alert" hidden></p>
+      <div class="auth-actions">
+        <a class="quiet auth-back" href="/mobile">返回抽卡</a>
+        <button class="save" type="submit">进入后台</button>
+      </div>
+    </form>
+  </section>
+
+  <main class="catalog" id="catalog" hidden>
+    <h1 class="sr-only">角色设置</h1>
+    <header class="tools">
+      <label class="search">
+        <span class="lens" aria-hidden="true"></span>
+        <input id="search" type="search" autocomplete="off" aria-label="搜索武将或技能" placeholder="搜索武将或技能">
+      </label>
+      <div class="filters" role="group" aria-label="筛选阵营">
+        <button type="button" aria-pressed="true"><span>全部</span></button>
+        <button type="button" data-faction="蜀" aria-pressed="false"><span>蜀</span></button>
+        <button type="button" data-faction="魏" aria-pressed="false"><span>魏</span></button>
+        <button type="button" data-faction="吴" aria-pressed="false"><span>吴</span></button>
+        <button type="button" data-faction="群" aria-pressed="false"><span>群</span></button>
+      </div>
+    </header>
+    <div class="tiles" id="tiles" aria-label="武将列表"></div>
+    <div class="empty" id="empty"><p id="empty-text" role="status">正在读取牌组…</p><button class="quiet" type="button" id="recover" hidden>重试</button></div>
+    <footer class="catalog-dock"><a class="back-game" href="/mobile"><i class="cards-icon" aria-hidden="true"></i>返回抽卡</a></footer>
+  </main>
+
+  <dialog class="editor" id="editor" aria-labelledby="role-name">
+    <form id="editor-form">
+      <header class="edit-head">
+        <div class="who"><span class="seal" id="role-faction"></span><h2 id="role-name"></h2></div>
+        <button type="button" class="preview-btn quiet" id="open-preview">预览卡片</button>
+        <button type="button" class="close" id="close-editor" aria-label="关闭角色设置">×</button>
+      </header>
+      <div class="edit-body">
+        <h3 id="choice-label">使用技能</h3>
+        <div class="choices" role="group" aria-labelledby="choice-label">
+          <button type="button" data-choice="0">备选 A</button>
+          <button type="button" data-choice="1">备选 B</button>
+          <button type="button" data-choice="2">备选 C</button>
+          <button type="button" data-choice="custom">自定义</button>
+        </div>
+        <div id="preset" class="preset" hidden><h3 id="preset-name"></h3><p id="preset-desc"></p></div>
+        <div id="custom-area">
+          <label class="field">技能名称<input id="custom-name" type="text" autocomplete="off" required></label>
+          <label class="field">技能说明<textarea id="custom-desc" rows="3" required></textarea></label>
+          <div class="copies" id="copies" role="group" aria-label="套用备选技能"></div>
+        </div>
+      </div>
+      <footer class="edit-dock">
+        <p class="feedback" id="edit-status" role="status" hidden></p>
+        <div class="foot-actions">
+          <button class="quiet cancel" type="button" id="cancel">取消</button>
+          <button class="save" type="submit" id="save">保存技能</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="preview" id="preview" aria-labelledby="preview-heading">
+    <header class="preview-head"><h2 id="preview-heading">卡片预览</h2><button class="close" type="button" id="close-preview" aria-label="关闭预览">×</button></header>
+    <div class="preview-card" id="preview-card">
+      <img class="card-art" alt="" draggable="false">
+      <img class="card-frame" src="/sanguo-portraits/card-frame.webp" alt="">
+      <span class="card-pennant" aria-hidden="true"></span>
+      <span class="faction" aria-hidden="true"></span><h2 class="character"></h2>
+      <div class="rule"><h3 class="rule-title"></h3><p class="rule-text"></p></div>
+    </div>
+    <label class="art-toggle"><input type="checkbox" id="art-only"><span class="switch" aria-hidden="true"></span>只看立绘</label>
+  </dialog>
+  <p id="toast" class="toast" role="status"></p>
+</body>
+</html>

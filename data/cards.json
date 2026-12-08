@@ -1,0 +1,2201 @@
+[
+  {
+    "id": "liubei",
+    "name": "刘备",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "桃园结义",
+          "desc": "指定 2 人与你结拜，三人碰杯齐喊「不求同年同月生，但求此刻一起醉」各喝 1 口；没喊齐或笑场各加半口。"
+        },
+        {
+          "name": "摔阿斗",
+          "desc": "点名全场今晚喝得最少的“摸鱼选手”喝 2 口；对方可拉 1 人各分摊 1 口。"
+        },
+        {
+          "name": "仁德分酒",
+          "desc": "把杯中酒（或新倒 1 杯）分给 2～3 人喝下，对方需抱拳回「谢皇叔赏赐」。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "桃园结义",
+        "desc": "指定 2 人与你结拜，三人碰杯各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "桃园结义",
+          "desc": "选 2 位异性碰杯喝半口，用你手机拉一个 3 人小群起个抽象群名（发完第一句话就散，自然加微信不尴尬）。"
+        },
+        {
+          "name": "三顾茅庐",
+          "desc": "端杯走到 1 位异性身边碰杯喝半口，顺势把对方旁边的座位“抢”过来（原座位的人去坐你的位置）。"
+        },
+        {
+          "name": "皇叔点将",
+          "desc": "向 1 位异性提一个只能答「会 / 不会」的心动问题（如“会接受闪恋/姐弟恋/一见钟情吗”），答完共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "guanyu",
+    "name": "关羽",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "水淹七军",
+          "desc": "桌中放 1 只空杯，从你开始顺时针轮流往杯中倒酒（每次量自定，不可不倒），谁把酒倒溢出杯口谁喝 1 杯。"
+        },
+        {
+          "name": "温酒斩华雄",
+          "desc": "桌中倒满 1 杯酒，挑任意 1 人一局猜拳，败者饮尽这杯“温酒”。"
+        },
+        {
+          "name": "过五关斩六将",
+          "desc": "从下家起顺时针连续与最多 5 人单挑猜拳；每赢 1 人对方喝半口，你输 1 局即停并自罚 1 口（连赢 5 人全场敬你 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "水淹七军",
+        "desc": "从你开始顺时针轮流往 1 只空杯中倒酒，谁把酒倒溢出杯口谁喝 1 杯。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "温酒斩华雄",
+          "desc": "选 1 位异性一局猜拳；输家要把自己杯里倒一点酒给赢家，或直接替赢家喝掉杯中一半的酒。"
+        },
+        {
+          "name": "刮骨疗毒",
+          "desc": "你闭眼伸出手，由指定的 1 位异性用指尖在你手背或掌心写一个字/数字；猜中对方喝半口，猜错你喝 1 口。"
+        },
+        {
+          "name": "过关斩将",
+          "desc": "给桌上每位异性现起一个 2～4 字的今晚专属外号，谁觉得不好听就罚你喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhangfei",
+    "name": "张飞",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "醉打督邮",
+          "desc": "你指定全场此刻酒杯最满的 1 人喝 1 口，再指定酒杯最空的 1 人把杯子倒满。"
+        },
+        {
+          "name": "当阳喝断桥",
+          "desc": "你与左右两位邻座同时摇 1 颗骰子，凡点数不如你大的人各喝 1 口（若你最小则自喝 1 口）。"
+        },
+        {
+          "name": "丈八蛇矛",
+          "desc": "你伸手直指对面 1 人，被指者与其左右紧挨着的 1 人（由你挑左或右）一起被“穿串”，两人各喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "喝断当阳",
+        "desc": "你与左右 2 人同时摇骰，点数小于你者喝 1 口，若你最小则自喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "当阳断桥",
+          "desc": "目光锁定 1 位异性突然放杯喊「停！」，对方 2 秒内没举杯回应你就喝半口，并给你夹一口菜。"
+        },
+        {
+          "name": "丈八蛇矛",
+          "desc": "点名桌上坐得最远、还没说过话的 2 位异性猜拳，输家要走过去找赢家碰杯喝半口。"
+        },
+        {
+          "name": "粗中有细",
+          "desc": "选 1 位异性，你闭眼不看对方凭记忆说出其穿搭的 2 个细节（衣服颜色/饰品/美甲等）；说错 1 个喝半口，全对对方喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "original",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhugeliang",
+    "name": "诸葛亮",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "空城计",
+          "desc": "背手藏瓶盖在单手或两手全空，伸双拳让指定 1 人猜“左/右/全空”；猜中你喝 1 口，猜错中计对方喝 2 口。"
+        },
+        {
+          "name": "草船借箭",
+          "desc": "心里想 1～5 的数字（可写手机上），指定 3 人依次猜；每猜错 1 人喝半口，一旦猜中你喝 1 口并结束。"
+        },
+        {
+          "name": "舌战群儒",
+          "desc": "你定主题（如带“酒”字的歌/词），全场顺时针接龙，3 秒卡壳者喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "空城计",
+        "desc": "在单手藏 1 枚瓶盖或置空，指定 1 人猜有无；猜中你喝 1 口，猜错对方喝 2 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "密信传情",
+          "desc": "开启「咬耳朵传话」——你选 1 位异性贴耳悄悄说一句 6 字以内的话，再往后传 2 人由最后一人大声念出；传歪全队喝半口，传对你自喝 1 口。"
+        },
+        {
+          "name": "空城计",
+          "desc": "背手藏瓶盖在单手或两手全空，让 1 位异性来猜，且对方必须亲手轻轻掰开你的手指揭晓；猜中你喝 1 口，猜错对方喝 1 口。"
+        },
+        {
+          "name": "观星识人",
+          "desc": "选 1 位异性，用一个词盲猜对方恋爱时的风格（如粘人/嘴硬心软/高冷/控制欲），对方只点头或摇头；猜中对方喝半口，猜错你喝 1 口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhaoyun",
+    "name": "赵云",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "七进七出",
+          "desc": "顺时针玩「逢 7 过」（逢 7 或 7 的倍数拍手喊“子龙”），出错者喝 1 口。"
+        },
+        {
+          "name": "单骑救主",
+          "desc": "保任意 1 人本轮安全，并指定坐在其左右两边的 2 人各喝 1 口。"
+        },
+        {
+          "name": "浑身是胆",
+          "desc": "与指定 1 人同时比出 1～3 根手指代表胆量，数字大者免喝，小者喝对方比出的口数（平局各喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "七进七出",
+        "desc": "从你开始顺时针玩「逢 7 过」，含 7 或 7 的倍数需喊“子龙”，出错者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "单骑救主",
+          "desc": "给全场 1 位异性“特权”——对方可立刻点名桌上任意 2 人喝半口，而你只需陪对方自己抿一小口。"
+        },
+        {
+          "name": "浑身是胆",
+          "desc": "选 1 位异性，两人互相交换看手机 5 秒钟微信置顶或最近表情包（不想看可喝 1 口跳过）。"
+        },
+        {
+          "name": "七进七出",
+          "desc": "选 1 位异性极速连猜 3 把拳，总败者要用对方的手机给自己发一个表情包。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "machao",
+    "name": "马超",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "割须弃袍",
+          "desc": "你喊出 1 项外观特征（如穿黑鞋/戴手表/戴眼镜/穿外套），全场符合者各喝 1 口；若想免喝，可当场摘掉或脱下该物件自证“弃袍”。"
+        },
+        {
+          "name": "西凉冲阵",
+          "desc": "你暗定顺时针或逆时针方向，由下家猜你往哪边冲锋：猜中拦截成功你喝 2 口，猜错则该方向紧挨你的 2 人各喝 1 口。"
+        },
+        {
+          "name": "抹书离间",
+          "desc": "指定 2 人，你背手将 1 枚瓶盖悄悄塞给其中 1 人（或两手空空都不给），随后两人同时指认“谁拿了反书”；都猜对则你喝 2 口，猜错者各喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "割须弃袍",
+        "desc": "你喊出 1 项外观特征，全场符合者各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "铁骑奔袭",
+          "desc": "选 1 位异性玩极速快问快答——你连抛 3 组二选一（如“可乐/奶茶、熬夜/早起、甜/盐”），对方 5 秒内答完你喝 1 口，卡壳对方喝半口。"
+        },
+        {
+          "name": "西凉神威",
+          "desc": "选 1 位异性，双方互看对方淘宝购物车或外卖最近一单（不想展示可喝 1 口跳过）。"
+        },
+        {
+          "name": "策马同行",
+          "desc": "选 1 位坐你对面的异性，起身走过去碰杯喝半口，顺手帮对方空了的杯子添上酒或饮料。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "huangzhong",
+    "name": "黄忠",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "百步穿杨",
+          "desc": "弹 1 枚瓶盖或纸团去碰桌中央的空杯：碰中则指定任意 1 人喝 2 口，没中则自罚 1 口。"
+        },
+        {
+          "name": "烈弓",
+          "desc": "指定全场目前杯中酒最多的人喝 1 口（并列一起喝）；若你自己最多，改指定 1 人替你喝半口。"
+        },
+        {
+          "name": "老当益壮",
+          "desc": "单脚离地 10 秒稳稳喝完半口，落地或洒酒补 1 口；成功则指定全场最年轻的人喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "百步穿杨",
+        "desc": "弹 1 枚纸团进入桌中的空杯：命中则对角 1 人喝 2 口，没中则自罚 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "百步穿杨",
+          "desc": "把 1 枚瓶盖轻滑向桌对面，停在离哪位异性最近的位置，你就走向对方碰杯喝半口并问 1 个想问的问题。"
+        },
+        {
+          "name": "一箭双雕",
+          "desc": "眼神暗中锁定 2 位异性，倒数 3 秒双手同时指向 TA 们；被点到的 2 位异性互相碰杯喝半口认识一下。"
+        },
+        {
+          "name": "宝刀未老",
+          "desc": "选 1 位异性，各自说一件“小时候干过最离谱的糗事”，全场评谁更离谱，胜者免喝、另一人喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "pangtong",
+    "name": "庞统",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "铁索连环",
+          "desc": "指定 2 人绑定，同时与你猜拳；你全赢则两人各喝 1 口，全输你喝 1 口，一胜一负则输的那位喝 1 口。"
+        },
+        {
+          "name": "凤雏涅槃",
+          "desc": "你先自干 1 口，随后全场所有人各自喝半口陪你重启。"
+        },
+        {
+          "name": "连环计",
+          "desc": "点名 1 人喝半口，该人再点下 1 人喝 1 口，第 2 人再点第 3 人喝 1 口半（不可点你，层层加码）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "铁索连环",
+        "desc": "指定 2 人与你猜拳，你每赢 1 局两人各喝 1 口，你全输则自喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "铁索连环",
+          "desc": "选 2 位异性各自轻扣对方一根手指（或手腕并排）同时举杯喝半口（害羞可改普通碰杯各喝 1 口）。"
+        },
+        {
+          "name": "凤雏点缘",
+          "desc": "指定 1 位异性，让 TA 替你从全场选出“最像能和你聊到半夜的人”；被选中的人与你碰杯喝半口。"
+        },
+        {
+          "name": "连环追问",
+          "desc": "你问 1 位异性 1 个问题，答完后由对方反问你 1 个同等尺度的问题，问答结束共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "jiangwei",
+    "name": "姜维",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "一计害三贤",
+          "desc": "你先自饮 1 口，随后点名场上 3 人每人各摇 1 颗骰子：只要 3 人中有任意 2 人点数相同，算“内讧反目”，这 3 人全员各喝 1 口；若 3 人点数全不相同，则你再补半口。"
+        },
+        {
+          "name": "九伐中原",
+          "desc": "指定 1 人与你交替摇 2 颗骰子（每人最多摇 3 次）：先摇出两颗骰子点数之和为「9」者胜，败者喝 2 口；若 6 次皆未凑出 9，算“无功而返”，两人各喝 1 口。"
+        },
+        {
+          "name": "天水智斗",
+          "desc": "指定 1 人与你玩「反向猜拳」（平局重来）：出拳按常规本该「输」的那一方反而获胜（如你出剪刀、对方出石头，则你胜），败者喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "一计害三贤",
+        "desc": "指定场上 3 人各摇 1 颗骰子：任意 2 人点数相同则 3 人各喝 1 口；若 3 人全不相同则自喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "九伐中原",
+          "desc": "你连摇 1 颗骰子，每摇出新点数挑 1 位异性碰杯抿一口并可随时收手；一旦摇出重复点数则你自喝 1 口。"
+        },
+        {
+          "name": "挑衅对赌",
+          "desc": "选 1 位异性，两人同时在桌下比 1～3 根手指再亮出：数字相同即心有灵犀碰杯喝半口，不同则你大气喝 1 口。"
+        },
+        {
+          "name": "薪火相传",
+          "desc": "重演上一张最好玩的破冰互动，但把搭档换成你新选的 1 位异性（首张牌则自选 1 位异性碰杯喝半口）。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "liushan",
+    "name": "刘禅",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "放权",
+          "desc": "指定 1 人做“相父”，把你抽牌的决定权交给他——由“相父”替你任选全场 1 人喝 1 口，你免喝。"
+        },
+        {
+          "name": "乐不思蜀",
+          "desc": "你宣布自己“只顾享乐”，本轮免喝；但坐在你左右两边的 2 人替你操劳，各喝 1 口。"
+        },
+        {
+          "name": "阿斗难扶",
+          "desc": "本轮你若想免喝，必须有 1 位玩家自愿站出来替你喝 1 口；若没人愿意“扶你”，改为你自喝 2 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "乐不思蜀",
+        "desc": "指定在场离家最远的 1 人喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "放权相父",
+          "desc": "选 1 位异性当“相父”，由对方发一道轻松指令（如替对方拿杯饮料/坐到指定空位），完成共饮半口。"
+        },
+        {
+          "name": "此间乐",
+          "desc": "全桌同时比「点赞」或「摊手」，比相同手势的异性互相碰杯喝半口。"
+        },
+        {
+          "name": "躺平联盟",
+          "desc": "全员桌下同时伸 1～3 根手指亮出，与你数字相同的异性组成“躺平联盟”碰杯喝半口（无人相同你自喝半口）。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "original",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "caocao",
+    "name": "曹操",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "宁教我负天下人",
+          "desc": "全场除你外所有人喝 1 口；举杯时你必须诚恳说「孤对不住诸位」，笑场或拒说改为你自罚 2 口。"
+        },
+        {
+          "name": "挟天子以令诸侯",
+          "desc": "选 1 人当“天子”，你替其下旨点名另 2 人互夸一句并各喝 1 口；“天子”觉得敷衍可命两人各补半口。"
+        },
+        {
+          "name": "望梅止渴",
+          "desc": "喊出极酸的食物，5 秒内谁先咽口水、皱眉或舔唇谁喝 1 口（无人中招你自喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "青梅煮酒",
+        "desc": "指定 1 人听你描述 1 位在座人物：对方猜对则你喝 1 口，猜错则对方喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "唯才是举",
+          "desc": "不解释任何理由，直接端杯走向全场你第一眼最有好感的 1 位异性，碰一下杯自己干掉 1 口（留白不解释反而最有心跳感）。"
+        },
+        {
+          "name": "挟天子以令诸侯",
+          "desc": "选 1 位异性当“主公”，由对方发一道指令：把你和桌上另一位任意玩家换到相邻座位，换座者各喝半口。"
+        },
+        {
+          "name": "宁教我负天下人",
+          "desc": "选 1 位异性做「残酷二选一」——你从桌上报出 2 位候选人名字，问对方“今晚续摊只能带走 1 个选谁”，选完三人各喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "simayi",
+    "name": "司马懿",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "鹰视狼顾",
+          "desc": "指定 1 人与你玩「猜拳转头」：猜拳赢家手指上下左右、输家同时扭头，扭到同一方向算中伏喝 1 口（躲过则重来）。"
+        },
+        {
+          "name": "高平陵之变",
+          "desc": "全场每人各摇 1 颗骰子，本轮胜负倒置：点数最小的 1 人（装弱胜出）免喝，点数最大的 1 人（锋芒太露）喝 1 口；若多人并列最大，则并列者各喝 1 口。"
+        },
+        {
+          "name": "死守不出",
+          "desc": "指定 1 人与你面对面瞪眼比拼不眨眼（不可用手触碰或吹气）：谁先眨眼或笑场谁喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "鹰视狼顾",
+        "desc": "指定 1 人与你玩「猜拳转头」，输者转头方向与赢家手指方向相同则喝 1 口，躲过则重新猜拳。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "老谋深算",
+          "desc": "选 1 位异性，让对方从你手机相册最近 10 张照片里随机盲点 1 张放大看（不想展示可喝 2 口免罚）。"
+        },
+        {
+          "name": "暗度陈仓",
+          "desc": "全场闭眼 5 秒，你悄悄起身走到 1 位你觉得今晚最有魅力的异性背后轻拍一下肩膀再回座；睁眼后不揭晓是谁拍的，被拍者微笑喝半口。"
+        },
+        {
+          "name": "狼顾之相",
+          "desc": "向 1 位异性提一个不许说“都行”的恋爱二选一（如“更吃主动撩还是被撩 / 更看重颜值还是情绪价值”），答完共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "xiahoudun",
+    "name": "夏侯惇",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "拔矢啖睛",
+          "desc": "你自喝 1 口，再指定 1 人喝 2 口；对方大喊「元让饶命」并帮你满上酒可减半为 1 口。"
+        },
+        {
+          "name": "刚烈反击",
+          "desc": "指定最近一次让你喝过酒的玩家立刻喝 1 口；若本局还没人罚过你，则你自喝半口并给右手边加满半杯。"
+        },
+        {
+          "name": "独眼定乾坤",
+          "desc": "闭一只眼，双手食指从两侧慢慢对碰（仅 1 次）；碰上指定 1 人喝 1 口，没碰上自罚 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "屯田",
+        "desc": "为你左右两位邻座倒满酒杯，随后三人碰杯共饮 1 杯。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "拔矢啖睛",
+          "desc": "你先豪爽自喝 1 口，换取让指定 1 位异性剥一颗花生/虾/糖果，或夹一口菜放到你碗里的权利（不想做可喝 1 口抵消）。"
+        },
+        {
+          "name": "独眼盲猜",
+          "desc": "你闭眼伸出一只手，由桌上某位异性（大家眼神决定）用指尖轻轻碰一下你的手背；睁眼猜是谁，猜中对方喝 1 口，猜错你喝 1 口。"
+        },
+        {
+          "name": "刚烈对赌",
+          "desc": "与 1 位异性同时报一个 1～10 的数字，相差不超过 2 即默契过关，碰杯喝半口并改口叫对方小名；否则你自喝 1 口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "guojia",
+    "name": "郭嘉",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "十胜十败",
+          "desc": "指定 1 人与你轮流互夸对方优点（不可重复），先卡壳或笑场说不下去的人喝 1 口。"
+        },
+        {
+          "name": "遗计",
+          "desc": "你自喝 1 口，然后指定场上 2 人各喝 1 口（或指定 1 人独喝 2 口）。"
+        },
+        {
+          "name": "奉孝断局",
+          "desc": "指定任意 2 人各摇 1 颗骰子，开摇前你先押谁大；押中则输家喝 2 口，押错则你喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "十胜十败",
+        "desc": "指定 1 人与你轮流互夸对方优点，先卡壳的人喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "奉孝断局",
+          "desc": "指定场上 2 位异性一局猜拳，开拳前你当面押注；押中则输家要给赢家倒酒并陪喝半口，押错你自喝 1 口。"
+        },
+        {
+          "name": "遗计留名",
+          "desc": "选 1 位异性，双方把彼此的微信备注改成一个对方现取的搞笑/专属外号（没加微信的顺势先加上），改完共饮半口。"
+        },
+        {
+          "name": "十胜十败",
+          "desc": "选 1 位异性玩「我有你没有（感情版）」，你说一句（如“我谈过异地恋/我曾深夜给喜欢的人发过消息”），对方有同款经历就微笑喝半口，不追问细节。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhenji",
+    "name": "甄姬",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "步步生莲",
+          "desc": "从你开始顺时针玩「成语接龙」（允许谐音），先卡壳或重复的人喝 1 口。"
+        },
+        {
+          "name": "洛神",
+          "desc": "指定 1 人与你轮流说带“水/氵”偏旁的字或词（如酒、江、河、海），先卡壳者喝 1 口。"
+        },
+        {
+          "name": "倾国",
+          "desc": "全场比拼今晚谁穿的衣服颜色种类最多，穿得最花哨的那 1 人喝 1 口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "洛神",
+          "desc": "选 1 位异性，两人各自举杯隔空“碰杯”不说话，让全场起哄评谁眼神更有戏，输家喝半口。"
+        },
+        {
+          "name": "倾国",
+          "desc": "点名全场你觉得声音最好听的 1 位异性，让对方用广播腔或低音念一句菜单上的菜名，念完两人共饮半口。"
+        },
+        {
+          "name": "凌波微步",
+          "desc": "选 1 位异性合拍一张搞怪同框自拍发到聚会群（不愿拍喝 1 口跳过），拍完共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "caiwenji",
+    "name": "蔡文姬",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "胡笳十八拍",
+          "desc": "指定 1 人报出 1 位歌手，你俩轮流说出该歌手的歌名，先卡壳者喝 1 口（若合计接满 6 首则两人碰杯各喝半口）。"
+        },
+        {
+          "name": "默写古籍",
+          "desc": "你定 1 个常见字（如酒/月/花/风），从下家起顺时针每人说 1 句含该字的古诗或歌词，先卡壳者喝 1 口。"
+        },
+        {
+          "name": "悲歌",
+          "desc": "指定 1 人放一首自己最近听过的慢歌或情歌 10 秒，全场首位猜出歌名者指定 1 人喝 1 口；都没猜出则放歌者自喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "胡笳十八拍",
+        "desc": "指定 1 人报出 1 位歌手，你俩轮流说出该歌手的歌名，先卡壳者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "胡笳清韵",
+          "desc": "选 1 位异性，你放一首你歌单里喜欢的歌前奏 5 秒，对方猜错喝半口，猜对则你喝 1 口并互推一首歌。"
+        },
+        {
+          "name": "默书奇才",
+          "desc": "闭眼不看左手边 1 位异性，凭记忆说出对方今天的 2 个穿搭细节；全对对方喝半口，说错你喝半口。"
+        },
+        {
+          "name": "文姬归汉",
+          "desc": "选 1 位异性轮流报同一位歌手的歌名，接满 4 首即默契达成碰杯喝半口，中途卡壳者喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhangliao",
+    "name": "张辽",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "吴儿不夜啼",
+          "desc": "你随时喊一声「吴儿不夜啼」，全场立刻像“照相机”一样定格保持当下动作与表情 5 秒；期间谁先动或笑出声谁喝 1 口。"
+        },
+        {
+          "name": "八百破十万",
+          "desc": "你先摇 1 颗骰子，其余人依次各摇 1 次：凡点数和你一模一样者撞点喝 2 口；没人撞点则你自喝 1 口。"
+        },
+        {
+          "name": "逍遥津",
+          "desc": "指定你正对面坐着的 1 人喝 1 口，其左右紧挨着的 2 位邻座各陪喝半口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "吴儿不夜啼",
+        "desc": "你随时喊一声「张辽来了」，全场立刻定格保持当下动作与表情 5 秒，期间先动者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "突袭点名",
+          "desc": "突然指着 1 位异性喊「快问快答！」，对方 2 秒内脱口而出“今晚来之前最期待的事”，答完共饮半口，卡壳喝 1 口。"
+        },
+        {
+          "name": "止啼憋笑",
+          "desc": "选 1 位异性面对面憋笑 5 秒（旁人负责起哄）；先笑出来的人喝半口，都憋住共饮半口。"
+        },
+        {
+          "name": "夜袭换位",
+          "desc": "起身顺走任意 1 位异性手边的小物件（如杯垫/打火机），对方想拿回就得与你碰杯喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "yangxiu",
+    "name": "杨修",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "鸡肋",
+          "desc": "指定 1 人与你倒数 3 秒同时比手势（握拳代表“进军”，摊掌代表“退兵”）：若两人手势相同，算你“猜透主公心思”反惹大祸，你喝 1 口；若手势不同，对方喝 1 口。"
+        },
+        {
+          "name": "黄绢幼妇",
+          "desc": "你从“美食 / 地名 / 动物 / 影视剧”中选 1 个大类，从你开始顺时针每人说 1 个刚好 4 个字的相关词（不限成语、不可重复），先卡壳或字数不对的人喝 1 口。"
+        },
+        {
+          "name": "恃才放旷",
+          "desc": "你说出 1 个你去过且自认为“在座其余人都没去过”的城市（或吃过的特色菜）：若真没人去过，全场陪你各喝半口；只要有哪怕 1 人去过，算你卖弄翻车，自喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "黄绢幼妇",
+        "desc": "说出 1 件自己做过的事：若在场有人做过，则其余各喝 1 口；若全场都没做过，则自喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "一人一口酥",
+          "desc": "选桌上 1 道小吃或水果亲自夹给指定的 1 位异性，随后两人碰杯各喝半口。"
+        },
+        {
+          "name": "鸡肋猜心",
+          "desc": "心里想 1～5 一个数，选 1 位异性猜（可问 1 个是非题）；猜中两人碰杯喝半口并互换微信，猜错你自喝 1 口。"
+        },
+        {
+          "name": "食之无味",
+          "desc": "抛 1 道带点争议的恋爱或日常二选一（如日久生情 vs 一见钟情 / 吃香菜 vs 不吃香菜），全桌举手，少数派碰杯喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "recast",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "xunyu",
+    "name": "荀彧",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "驱虎吞狼",
+          "desc": "你挑 2 位公认能喝的玩家互斗：两人同时亮出 1～3 根手指，数字小的一方落败，喝掉对方亮出的口数；若两人数字相同，则两虎俱伤各喝 1 口。"
+        },
+        {
+          "name": "荀令留香",
+          "desc": "全场检查此刻谁喷了香水（或随身带香氛护手霜/润唇膏），有香气者免喝，并由“最香”的 1 人指定 1 位没香气的人喝 1 口（若全场均无香气，则你点名 1 人陪你各喝 1 口）。"
+        },
+        {
+          "name": "迎奉天子",
+          "desc": "你推举场上 1 位玩家暂任本轮「天子」，由对方先报出 1 个 1～6 的数字再摇 1 颗骰子：摇中则除你俩外全场各喝 1 口；没摇中则你与对方各喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "驱虎吞狼",
+        "desc": "你指定除自己以外杯中酒最多的 2 人一局猜拳，败者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "驱虎吞狼",
+          "desc": "选 2 位气场很搭的异性一局猜拳，赢家向输家提 1 个八卦小问题（如“上次心动是什么时候”），答完共饮半口。"
+        },
+        {
+          "name": "暗递空盒",
+          "desc": "把一只空杯或纸巾悄悄推给 1 位你想接触的异性，对方心领神会冲你一笑并与你碰杯喝半口。"
+        },
+        {
+          "name": "妙计解围",
+          "desc": "点名全场最安静的 1 位异性，由你起一个 TA 感兴趣的话题聊两句，顺势共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "caozhi",
+    "name": "曹植",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "七步成诗",
+          "desc": "你定 1 个常见字（如酒 / 月 / 花 / 风 / 春），从下家起顺时针每人接 1 句含该字的古诗或歌词；累计接满 7 句算你败喝 2 口，中途谁卡壳或重复谁喝 1 口结束。"
+        },
+        {
+          "name": "才高八斗",
+          "desc": "你定一个主题（数字/动物/颜色任选其一），从下家起顺时针每人说 1 个含该主题的四字成语，你作为才子免答首轮，先卡壳或重复者喝 1 口。"
+        },
+        {
+          "name": "豆萁相煎",
+          "desc": "指定 2 位平时铁哥们，两人同时亮手选择“握拳（相守）”或“伸食指（背叛）”：都相守则你喝 1 口；一背叛一相守，相守者喝 2 口；都背叛，两人各喝 2 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "七步成诗",
+        "desc": "定 1 个常见字行「飞花令」，顺时针接句失败者喝 1 口，全员皆成功则自喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "七步成诗",
+          "desc": "选 1 位异性，两人轮流用 4 个字接力形容今晚的氛围或对方（每人说 2 句，如“微醺刚好/眼光不错”），卡壳喝半口。"
+        },
+        {
+          "name": "才子点题",
+          "desc": "你报出一个词（如“夏天/微醺/心动”），选 1 位异性用 1 首歌名或电影名回应，聊完共饮半口。"
+        },
+        {
+          "name": "借酒赋情",
+          "desc": "与 1 位异性各自在手机写下此刻脑海浮现的 1 个词同时亮屏，互相解释后共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "revised",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "sunquan",
+    "name": "孙权",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "制衡",
+          "desc": "跳过本牌再抽 2 张：选 1 张自己执行，另 1 张直接甩给左手边玩家执行。"
+        },
+        {
+          "name": "坐断东南",
+          "desc": "选你左侧或右侧半桌，那一侧玩家玩一轮「黑白配」，少数派各喝 1 口。"
+        },
+        {
+          "name": "生子当如孙仲谋",
+          "desc": "全场年龄最大和最小（或今晚最早到与最晚到）的两人举杯互敬 1 口。"
+        }
+      ],
+      "selected": 2,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "制衡换座",
+          "desc": "行使“换座权”——选 1 位坐得太远没聊上的异性，直接坐到对方旁边（把原位的人换走），新邻居碰杯喝半口。"
+        },
+        {
+          "name": "坐断东南",
+          "desc": "选你左侧或右侧所有异性玩一轮「黑白配」，最后剩下的那 1 位“天选之人”与你单独碰杯喝半口，并可问你 1 个私人问题。"
+        },
+        {
+          "name": "江东夜话",
+          "desc": "抛一个争议感情题（如“男女有没有纯友谊 / 恋爱后能不能看对方手机”），全场按正反方举手，少数派一起喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhouyu",
+    "name": "周瑜",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "火烧赤壁",
+          "desc": "指定 1 人作“火源”喝 1 口，火势向其左右相邻各 1 人蔓延，三人一起各喝 1 口。"
+        },
+        {
+          "name": "既生瑜何生亮",
+          "desc": "挑 1 位宿敌比手机电量个位数（大者胜）；败者喝 1 口并仰天长叹「既生瑜，何生亮！」。"
+        },
+        {
+          "name": "反间计",
+          "desc": "选 2 位相邻（或最熟）的玩家互爆对方一个小缺点，说不出来的人喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "曲有误 周郎顾",
+        "desc": "指定 1 人从你的歌单中随机播放音乐 15 秒，由你说出歌名：说对则对方喝 1 杯，说错则你自喝 1 杯。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "曲有误，周郎顾",
+          "desc": "选 1 位异性，你放一首歌的前奏 5 秒（或哼 1 句），猜错对方喝半口；猜对你喝 1 口，并互推一首手机里循环最多的歌。"
+        },
+        {
+          "name": "火烧连营",
+          "desc": "你先选 1 位异性敬半口，再由这位异性把火传给 TA 选的下一位异性敬半口，连传 3 人结束（全场吃瓜看谁点谁）。"
+        },
+        {
+          "name": "周郎点兵",
+          "desc": "指定 1 位异性 3 秒内说出全场除你外 TA 觉得最有神秘感/最看不透的 1 个人，被点到者喝半口回敬。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "huanggai",
+    "name": "黄盖",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "苦肉计",
+          "desc": "你自喝 1～3 口（自选），再指定场上任意 1 人必须喝下比你多 1 口的酒。"
+        },
+        {
+          "name": "老当益壮",
+          "desc": "挑 1 人玩「瞪眼不眨眼」，先眨眼或笑场者喝 1 口。"
+        },
+        {
+          "name": "铁索连船",
+          "desc": "你自喝 1 口，顺手拉左手边连续 2 位邻居一起下水，各陪喝半口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "苦肉",
+        "desc": "你先自喝 1～3 口，再指定场上任意 1 人喝下比你多 1 口的酒。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "苦肉计",
+          "desc": "你先自干 1 口，换取向任意 1 位异性提 1 个真·私人问题的权利（对方若觉得太私密，只需微笑喝 1 口即可免答，留足神秘感）。"
+        },
+        {
+          "name": "连环同饮",
+          "desc": "选 1 位异性，由对方二选一决定你俩的喝法：同时同步抿一口，或者手臂交错喝交杯酒。"
+        },
+        {
+          "name": "老将出马",
+          "desc": "选 1 位异性比谁先把桌上的一张扑克牌/杯垫吹翻面（或弹瓶盖比远），输家给赢家倒酒并喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "xiaoqiao",
+    "name": "小乔",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "天香",
+          "desc": "你先指定 1 人喝 1 口，对方可以直接喝掉，也可以拒喝并加码 1 口传给下家（最多滚到 3 口，第 3 口必须喝）。"
+        },
+        {
+          "name": "二乔对饮",
+          "desc": "指定场上 2 位玩家手挽手喝 1 口交杯酒（不愿交杯则两人各喝 1 口半）。"
+        },
+        {
+          "name": "红颜",
+          "desc": "全场把各自手机翻面亮屏，当前电量最高的人与你碰杯各喝半口（若你自己最高则自喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "红颜",
+        "desc": "全场同时打开抖音刷视频，第一个刷到异性擦边视频的人喝 1 杯。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "天香",
+          "desc": "把酒杯递到 1 位异性面前只说四个字「帮我喝点？」——对方爽快替喝则你给对方夹菜或添水回礼；被拒则笑着自喝 1 口。"
+        },
+        {
+          "name": "红颜祸水",
+          "desc": "挑桌上 2 位你觉得气场最搭的异性猜拳，输家要给赢家倒酒并说一句「今晚听你的」。"
+        },
+        {
+          "name": "双乔密谋",
+          "desc": "拉 1 位同性凑近窃窃私语 5 秒，合议票选出全场今晚穿得最有型/最撩的 1 位异性，一起走过去敬对方半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "original",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "lusu",
+    "name": "鲁肃",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "缔盟",
+          "desc": "找出全场杯中酒最多和最少的两人，让酒最少者倒至与最多者持平，随后两人碰杯各喝 1 口。"
+        },
+        {
+          "name": "指囷相赠",
+          "desc": "你大方给任意 2 人各满上一点酒，随后作为东道主自己陪喝 1 口，被倒酒的两人也各喝 1 口。"
+        },
+        {
+          "name": "和事佬",
+          "desc": "你免喝，选 1 位今晚被针对最惨的玩家，全场除你俩外所有人向他致敬各喝半口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "缔盟",
+        "desc": "指定全场杯中酒最少者倒至与最多者持平，随后两人碰杯各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "缔盟牵线",
+          "desc": "客串红娘！挑 2 位还没互动过的异性碰杯喝半口，顺手把两人的微信名片推给彼此。"
+        },
+        {
+          "name": "指囷相赠",
+          "desc": "选 1 位异性，问对方此刻最想吃哪道菜或喝哪种饮料，亲自给对方拿/夹过去，对方抿半口致谢。"
+        },
+        {
+          "name": "和事佬",
+          "desc": "选 1 位刚才喝了不少的异性，你直接霸气替对方喝掉杯子里剩下的一半酒。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "recast",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "daqiao",
+    "name": "大乔",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "流离",
+          "desc": "本轮你免喝，直接把“喝酒权”甩给坐在你正对面的那位玩家，由对方喝 1 口。"
+        },
+        {
+          "name": "国色",
+          "desc": "指定 1 人与你玩「黑白配（手心手背）」，两人出得一样则对方喝 1 口，不一样则你喝 1 口。"
+        },
+        {
+          "name": "顾盼",
+          "desc": "全场倒数 3 秒同时指向桌上任意 1 人，被指得最多的人喝 1 口（平票则并列者各喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "顾盼",
+        "desc": "倒数 3 秒，全场手指桌上任意 1 人，背指最多者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "国色点将",
+          "desc": "选 1 位异性，给对方下一个 5 秒完成的小指令（如“帮我挑一块水果/递杯水”），完成共饮半口。"
+        },
+        {
+          "name": "流离转酒",
+          "desc": "你抿一小口，把“点名碰杯权”转交给你选的 1 位异性，由对方钦点下一位想碰杯的人喝半口。"
+        },
+        {
+          "name": "温柔一刀",
+          "desc": "问指定的 1 位异性「微信里现在有没有想发消息又不敢发的人？」；答完喝半口，不想答喝 1 口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "original",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhangzhao",
+    "name": "张昭",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "内事不决问张昭",
+          "desc": "你当场提出 1 个无伤大雅的「二选一议题」（如甜 / 咸豆花、猫派 / 狗派、先洗头 / 先洗澡），倒数 3 秒全场同时举左手或右手表态：人数较少的一派各喝 1 口（平票则你自喝 1 口）。"
+        },
+        {
+          "name": "主和派",
+          "desc": "倒数 3 秒全场同时亮手势表态——双手合十（主和）或单手握拳（主战）：若主和人数多于主战，所有主战者各喝 1 口；若主战人数大于等于主和，则你与所有主和者各喝 1 口。"
+        },
+        {
+          "name": "江东二张",
+          "desc": "你选 1 位搭档结成“江东二张”，由旁人随口给 1 个日常词（如“夏天”“熬夜”“火锅”），你俩倒数 3 秒同时喊出 1 个联想词：居然同词则全场敬你俩各 1 口，不同词则你俩各喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "内事不决",
+        "desc": "提出 1 个「二选一议题」，倒数 3 秒全场同时举手表态，人数较少的一派各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "火烧家门",
+          "desc": "挑 1 位异性，把对方杯子里的酒顺手替 TA 喝掉半口，顺势拉近距离。"
+        },
+        {
+          "name": "以和为贵",
+          "desc": "客串红娘，点名桌上 2 位还没怎么说过话的异性碰杯喝半口认识一下。"
+        },
+        {
+          "name": "内事不决",
+          "desc": "行使“换座权”——选 1 位坐得太远的异性，把你和对方旁边的座位互换，新邻居碰杯喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "luxun",
+    "name": "陆逊",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "火烧连营",
+          "desc": "指定任意 1 人为“起火点”，该人喝 1 口后抛 1 枚硬币/瓶盖：正面则火势顺时针蔓延至下家（下家喝 1 口并继续抛），直至掷出反面“火灭”为止。"
+        },
+        {
+          "name": "书生拜将",
+          "desc": "全场公投此刻“看着最清醒”的 1 人，由他与你各摇 1 颗骰子，点数小者喝 2 口；若他赢你，可顺手多指 1 人陪喝 1 口。"
+        },
+        {
+          "name": "连营七百里",
+          "desc": "你报出一种颜色（如黑/白/灰），全场相邻座位穿戴同色者自动连成“营寨”，人数最长的一片连营全员各喝 1 口（无人相连则你喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "火烧连营",
+        "desc": "全场掏出打火机检视，失败者各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "连营接力",
+          "desc": "你对 1 位异性说一个第一眼印象词（如“高冷/很会穿”），TA 再选下一位异性说印象词，连传 3 人后，4 人一起碰杯喝半口。"
+        },
+        {
+          "name": "书生试探",
+          "desc": "选 1 位异性，盲猜对方“喝酒是越喝越安静还是越喝越话多”；猜中对方喝半口，猜错你喝 1 口。"
+        },
+        {
+          "name": "谦逊请教",
+          "desc": "请 1 位异性安利一家 TA 私藏最爱的宝藏小店或最近买到最满意的东西，聊两句共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhoutai",
+    "name": "周泰",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "每疤赐酒",
+          "desc": "指定 1 位“主公”替你连续摇 1 颗骰子：每摇出 1 次 4/5/6（一道战疤），你喝半口、主公也陪敬半口，主公可随时喊停；一旦摇出 1/2/3 立即结束，由主公独喝 1 口作赏。"
+        },
+        {
+          "name": "不屈十二创",
+          "desc": "你可以豪爽选择自己喝 1 口保全场平安；或选择硬汉扛伤（最多扛 3 口），你每多喝 1 口，就能点名 1 位场上其他人同喝 1 口。"
+        },
+        {
+          "name": "孤身护主",
+          "desc": "你选 1 人当“主公”护在身后，其余人同时伸 1～3 根手指求和：总和为单数则你替主公喝 1 口，总和为双数则进攻的其余人各喝半口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "每疤赐酒",
+        "desc": "指定场上任意 1 人与你比拼前任数量，数量较少者喝 1 口（相同则各喝半口）。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "忠义护主",
+          "desc": "选 1 位异性当“主公”，你摇 1 颗骰子：1～3 点由你豪爽替主公喝 1 口，4～6 点则主公赏脸与你碰杯喝半口。"
+        },
+        {
+          "name": "每疤赐酒",
+          "desc": "选 1 位异性替你连摇骰子，摇出 4/5/6 你俩碰杯各抿一口（可随时喊停），摇出 1/2/3 停手由你自喝半口收尾。"
+        },
+        {
+          "name": "宣城护驾",
+          "desc": "点名 1 位你想照顾的异性免喝，由坐在对方左右两边的 2 人各喝半口起哄。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "redraw",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "lvmeng",
+    "name": "吕蒙",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "声东击西",
+          "desc": "指定 1 人与你玩「猜拳转头」：猜拳赢家手指上下左右、输家同时扭头，扭到同一方向算中伏喝 1 口（躲过则重来）。"
+        },
+        {
+          "name": "吴下阿蒙",
+          "desc": "全场报出今年完整读完的书本数，读得最少的人喝 1 口（若多人都是 0 本，则所有 0 本者各喝半口）。"
+        },
+        {
+          "name": "士别三日",
+          "desc": "全场翻出手机里 3 年前的旧照展示 3 秒，公认变化最小（或最大，由你先定）的 1 人喝 1 口（不愿展示自喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "吴下阿蒙",
+        "desc": "从你开始顺时针轮流引用 1 句来自书本的名言，先卡壳者喝 1 杯。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "白衣渡江",
+          "desc": "与 1 位异性同时在桌下比出 1～3 根手指再亮出；数字一模一样即心有灵犀、全场喝半口，不一样则你俩共饮半口。"
+        },
+        {
+          "name": "刮目相看",
+          "desc": "选 1 位异性，说出“刚进门觉得你是什么性格，刚才发现反差在哪”，对方点头认可就共饮半口。"
+        },
+        {
+          "name": "克己留白",
+          "desc": "你把“我这杯怎么喝你说了算”的特权交给指定的 1 位异性，按对方的指示喝完并碰杯。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "lvbu",
+    "name": "吕布",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "三姓家奴",
+          "desc": "3 秒内挑全场任意 1 人喊一声「义父」——喊出口则你免喝、“义父”赏面喝 1 口；拉不下脸自罚 2 口。"
+        },
+        {
+          "name": "无双",
+          "desc": "指定 1 人喝 2 口；除非场上有 2 名其他玩家站出来各帮他分担 1 口（三英战吕布）。"
+        },
+        {
+          "name": "方天画戟",
+          "desc": "你做擂主，全场其他人同时与你猜拳；输给你的人各喝 1 口，无人输则你自罚 2 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "三姓家奴",
+        "desc": "选择场上 2 人并喊一声「义父」，被喊到的 2 人各喝 1 杯。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "英雄气概",
+          "desc": "选 1 位异性直接掌心贴合比手掌大小；手大者绅士喝 1 口，手小者抿一小口。"
+        },
+        {
+          "name": "方天画戟",
+          "desc": "与 1 位异性玩「手指抓逃」（你摊掌、对方食指抵你掌心，数到 3 你抓对方抽）；抓住对方喝半口，没抓住你喝 1 口。"
+        },
+        {
+          "name": "三英抢美",
+          "desc": "选 1 位异性当“擂主”，最快举手的 2 位异性各说一句“为什么今晚该坐你旁边”，由擂主钦点胜者碰杯喝半口，败者喝 1 口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "diaochan",
+    "name": "貂蝉",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "离间",
+          "desc": "指定场上任意 2 人立刻单挑猜拳，输家喝 1 口，平局两人都喝 1 口，你坐山观虎斗。"
+        },
+        {
+          "name": "闭月",
+          "desc": "出损友投票题（如“谁最容易喝断片/谁平时最装”），倒数 3 秒全场同时指人，得票最多者喝 1 口。"
+        },
+        {
+          "name": "连环美人计",
+          "desc": "指定 1 人回答你提的劲爆真心话；老实答免喝，拒绝或敷衍喝 2 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "连环计",
+        "desc": "指定场上任意 2 人一局猜拳，败者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "闭月盲投",
+          "desc": "全场把答案私发给你（或闭眼指人），投「在座谁最会谈恋爱 / 最容易让人一眼心动」；只公布得票第一名（不揭晓谁投的），第一名微笑喝半口。"
+        },
+        {
+          "name": "离间计",
+          "desc": "选 1 位异性发问「若必须把在座某位异性的微信置顶一周，你会选谁？」；被点到的人喝半口，不想答则自喝 1 口。"
+        },
+        {
+          "name": "美人计",
+          "desc": "选 1 位异性，你用不超过 3 个词让对方猜你此刻心里想的是桌上哪一位；猜中被想到的人喝半口，猜错你俩各喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "garden",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "dongzhuo",
+    "name": "董卓",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "酒池肉林",
+          "desc": "你先喝 1 口，说出 1 个现实条件（如“微信置顶超 3 人/相册最近是自拍”），符合者全部陪喝 1 口。"
+        },
+        {
+          "name": "暴虐无道",
+          "desc": "行使 10 秒霸权：任意点 1 人喝 1 口、1 人喝半口、1 人替你夹菜/递纸巾，抗旨加罚 1 口。"
+        },
+        {
+          "name": "横征暴敛",
+          "desc": "说一件「我有你可能没有」的经历，全场没经历过的人各喝 1 口（全桌都经历过你自喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "酒池肉林",
+        "desc": "全场核对各自最近一条朋友圈，异性点赞数最多（或占比最高）的 1 人陪你各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "酒池肉林",
+          "desc": "开启「我从来没有（微醺版）」——说一件带点暧昧或青春的事（如“我从来没有酒后给暗恋的人发过消息 / 没一见钟情过”），做过的人默默举杯喝半口（不解释，只看谁举杯）。"
+        },
+        {
+          "name": "暴虐无道",
+          "desc": "行使 10 秒“霸总”权：点 1 位异性替你倒酒、另 1 位异性陪你碰杯喝半口（不想配合者自喝 1 口即可）。"
+        },
+        {
+          "name": "西凉夜宴",
+          "desc": "所有人立刻亮出微信置顶的第一位是谁（只报身份如老板/闺蜜/前任/无置顶，不看内容）；没置顶或最神秘的人喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "scene",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "huatuo",
+    "name": "华佗",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "望闻问切",
+          "desc": "你挑出场上 1 人，在不看对方手机的前提下，直接盲猜对方此刻手机剩余电量的百分比：若误差在 ±15% 以内算“神医妙手”，对方喝 1 口；若猜偏超过 15% 算“误诊”，你自喝 1 口。"
+        },
+        {
+          "name": "开颅治头痛",
+          "desc": "你指定 1 人问其敢不敢接受“开颅治疗”：对方若拒绝，直接稳妥喝 1 口；对方若敢接受，立刻摇 1 颗骰子——摇出 4/5/6（大）反由你喝 2 口，摇出 1/2/3（小）对方喝 2 口。"
+        },
+        {
+          "name": "悬壶济世",
+          "desc": "你指定 1 位玩家喝 1 口白水或茶解酒，再由这位被救之人指定场上另外 2 人各摇 1 颗骰子比大小，点数小的人喝 1 口（点数相同则你这位神医喝 1 口）。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "开颅问疾",
+        "desc": "指定场上 1 人摇骰子，由你盲猜结果大小：猜对则对方喝 1 口，猜错则你自喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "神医把脉",
+          "desc": "轻搭指定 1 位异性的手腕 3 秒，盲猜对方酒量好不好（或此刻心跳快不快）由对方揭晓；猜中对方喝半口，猜错你喝 1 口。"
+        },
+        {
+          "name": "青囊解酒",
+          "desc": "选 1 位你想照顾的异性，亲自帮对方把杯子换水或加冰，并顺手替对方喝掉杯里剩的那半口。"
+        },
+        {
+          "name": "五禽戏",
+          "desc": "选 1 位异性 3 秒内一起摆出同一种小动物表情（如猫/兔子），全场评谁更像，输家喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "yuanshao",
+    "name": "袁绍",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "四世三公",
+          "desc": "全场亮出手机当前电量（或微信步数），数字最低者“家境贫寒”自罚 1 口。"
+        },
+        {
+          "name": "万箭齐发",
+          "desc": "从下家起 3 秒内接龙说不重复的三国人物或成语，卡壳或说错者喝 1 口。"
+        },
+        {
+          "name": "官渡之战",
+          "desc": "以你为界将全桌对半分成两队，每队各推 1 人一局猜拳，败阵的那一整队各喝半口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "官渡之战",
+        "desc": "全场平分为两队（或你做裁判），两队进行车轮战猜拳，败阵一方全员各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "官渡之战",
+          "desc": "选 1 位异性玩「3 秒默契二选一」（旁人连抛 3 组词如“猫/狗、日久生情/一见钟情、微醺/大醉”，同时脱口而出）；命中 2 题全场喝半口，否则你俩共饮半口。"
+        },
+        {
+          "name": "四世三公",
+          "desc": "选 1 位异性互看对方手机锁屏壁纸，各用一句话瞎猜对方的性格，猜完碰杯喝半口。"
+        },
+        {
+          "name": "合纵连横",
+          "desc": "全桌左右对半分两队，各派 1 位异性代表猜拳；输队每人喝半口，但输队代表可拉赢队里任意 1 位异性陪自己喝这半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhangjiao",
+    "name": "张角",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "苍天已死",
+          "desc": "高喊「苍天已死，黄天当立！」，全场立刻右手摸头，最慢者喝 1 口；你喊得不够中二自罚 1 口。"
+        },
+        {
+          "name": "雷击",
+          "desc": "闭眼随便报一个座位偏移（如“左手第 3 个”），被“天雷劈中”的人喝 1 口；劈中自己则全场陪喝半口。"
+        },
+        {
+          "name": "鬼道",
+          "desc": "立刻反转抽牌方向（顺时针变逆时针），并指定原下家喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "雷击",
+        "desc": "你蒙上眼睛，由另 1 人依次指向场上各位玩家，你盲判每位“喝”或“不喝”，被判“喝”的人各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "雷击心动",
+          "desc": "桌上轻转一只空瓶或手机，停下后指向哪位异性，你就与对方碰杯喝半口并问 1 个想问的问题。"
+        },
+        {
+          "name": "黄天当立",
+          "desc": "反转抽牌方向（顺时针变逆时针），与你的“新下家”碰杯喝半口打个招呼。"
+        },
+        {
+          "name": "太平要术",
+          "desc": "抛一个玄学题（如“最信星座 / MBTI / 塔罗 / 一律不信”），跟你选同一个的异性举杯共饮半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "menghuo",
+    "name": "孟获",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "七擒七纵",
+          "desc": "挑 1 名死对头极速猜拳先赢满 2 局为止；败者喝 1 口并服软说「甘拜下风」。"
+        },
+        {
+          "name": "祸首",
+          "desc": "你点名 3 人各喝半口，同时自己豪迈干掉 1 口半扛起火力。"
+        },
+        {
+          "name": "蛮王冲撞",
+          "desc": "全场微信摇骰子（或报数比大小），点数最小者喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "蛮王",
+        "desc": "指定场上任意 1 人与你掰手腕，败者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "七擒七纵",
+          "desc": "选 1 位异性极速连猜 3 把拳，若出现连续 2 把出得一模一样即默契达成共饮半口，否则输家喝半口。"
+        },
+        {
+          "name": "南蛮豪情",
+          "desc": "霸气替桌上任意 2 位异性各挡掉半口酒（由你一口喝下 1 口），瞬间拉满好感。"
+        },
+        {
+          "name": "野性直觉",
+          "desc": "选 1 位异性，凭直觉盲猜对方“在感情里是先动心还是慢热”；猜中对方微笑喝半口，猜错你喝 1 口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "hall",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "zhurong",
+    "name": "祝融",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "烈刃",
+          "desc": "你先喝半口，挑 1 人比谁更快无误念完绕口令（如“红鲤鱼与绿鲤鱼与驴”），嘴瓢者喝 1 口。"
+        },
+        {
+          "name": "巨象",
+          "desc": "点名全场力气最大/最壮的 1 人喝 1 口，对方可拉 1 位最瘦小的队友陪喝半口。"
+        },
+        {
+          "name": "火神后裔",
+          "desc": "心里藏一个 1～6 的雷区数字，大家轮流报数，撞雷的人喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "南蛮入侵",
+        "desc": "你先摇 1 颗骰子，其余人依次各摇 1 次：点数比你小的人各喝 1 口；若你的点数全场最小，则你自喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "烈刃直球",
+          "desc": "选 1 位异性直球发问「今晚在座的异性里，哪位的穿搭或气质最戳你？」（可只给提示不点名，答完共饮半口）。"
+        },
+        {
+          "name": "火辣微醺",
+          "desc": "说一件自己做过最大胆/冲动的事，全场觉得够猛就一起喝半口致敬，不够猛你自喝 1 口。"
+        },
+        {
+          "name": "飞刀定情",
+          "desc": "轻抛一张杯垫/扑克牌到桌面上，离哪位异性最近，对方陪你喝半口并互加微信。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "field",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "gongsunzan",
+    "name": "公孙瓒",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "白马义从",
+          "desc": "你指定一种桌上常见颜色（白/黑/蓝等），凡此刻穿戴该颜色者都是你的“白马义从”随你同饮半口；其余未穿者合议推 1 人喝 1 口。"
+        },
+        {
+          "name": "易京高楼",
+          "desc": "你背手将 1 枚瓶盖藏在左或右手，其余人同时举左手或右手“攻城”：猜错手者各喝 1 口；若过半数人猜对破城，你“楼中自焚”喝 2 口。"
+        },
+        {
+          "name": "义之所至",
+          "desc": "你先自饮 1 口，其余人闭眼倒数 3 秒同时决定是否举手“生死相随”：举手者陪你喝半口；若竟无一人响应，全场“背信弃义”各喝 1 口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "白马义从",
+        "desc": "你指定 1 种常见颜色，此刻身上有该颜色者为你的“白马义从”免喝，其余未穿戴者各喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "白马义从",
+          "desc": "喊一种穿搭色（如白/黑/牛仔蓝），全场身上带该颜色的异性一起向你举杯共饮半口。"
+        },
+        {
+          "name": "易京守楼",
+          "desc": "你背手将 1 枚瓶盖藏在左或右手，选 1 位异性轻点你手背猜哪只手；猜中你喝 1 口，猜错对方喝半口。"
+        },
+        {
+          "name": "义之所至",
+          "desc": "你先自饮半口，选 1 位异性问愿不愿意陪喝半口——愿意则两人碰杯，害羞拒绝则由对方指定另 1 人替喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  },
+  {
+    "id": "jiaxu",
+    "name": "贾诩",
+    "enabled": true,
+    "avatar": "",
+    "deep": {
+      "options": [
+        {
+          "name": "完杀",
+          "desc": "你在 1～100 中暗定 1 个数字，全场顺时针报数并不断缩小范围（数字炸弹），直接踩中该数字的人喝 1 口。"
+        },
+        {
+          "name": "明哲保身",
+          "desc": "你免喝，全场其余人同时伸出 1～3 根手指，伸出相同数字最多的一批人因“结党营私”各喝 1 口（无人撞号则你自喝 1 口）。"
+        },
+        {
+          "name": "毒士乱武",
+          "desc": "你免喝，指定酒量最好和最差的 2 人组队各摇 1 颗骰子：点数之和小于 7 则他俩各喝 1 口，大于等于 7 则其余看戏者各喝半口。"
+        }
+      ],
+      "selected": "custom",
+      "custom": {
+        "name": "完杀",
+        "desc": "你暗定 1 个数字，全场顺时针报数，并由你给出大小指示，猜中该数字者喝 1 口。"
+      },
+      "justUpdated": false,
+      "confirmed": true,
+      "editingOptions": false
+    },
+    "ice": {
+      "options": [
+        {
+          "name": "乱武破冰",
+          "desc": "全场所有人同时找自己左右任意一位异性邻居（或对角异性）碰杯喝半口，瞬间打破僵局。"
+        },
+        {
+          "name": "毒士真心",
+          "desc": "问 1 位异性「如果今晚结束后只能发一条晚安给在座的 1 个人，你发给谁？」；不想点名可微笑喝 1 口跳过。"
+        },
+        {
+          "name": "帷幕暗涌",
+          "desc": "你免喝，私下给桌上任意 1 位异性发一条微信（或递小纸条），内容由你定，对方看完只微笑不许念出，随后两人隔空碰杯喝半口。"
+        }
+      ],
+      "selected": 0,
+      "custom": {
+        "name": "",
+        "desc": ""
+      },
+      "justUpdated": false
+    },
+    "isUserAdded": false,
+    "portraitEdition": "character",
+    "portraitConfirmed": true
+  }
+]

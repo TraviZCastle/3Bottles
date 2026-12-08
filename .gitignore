@@ -1,0 +1,6 @@
+.netlify
+.DS_Store
+artwork/
+dist/
+node_modules/
+*.zip
