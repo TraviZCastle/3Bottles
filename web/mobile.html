@@ -524,18 +524,9 @@
     }
 
     const OVERRIDE_KEY = 'sanguo-skill-overrides-v1';
+    try { localStorage.removeItem(OVERRIDE_KEY); } catch {}
     function mergeLocalOverrides(records) {
-      try {
-        const saved = JSON.parse(localStorage.getItem(OVERRIDE_KEY) || '{}');
-        if (!saved || typeof saved !== 'object') return records;
-        return records.map((record) => {
-          const patch = saved[record?.id];
-          if (!patch || !record.deep) return record;
-          return { ...record, deep: { ...record.deep, ...patch } };
-        });
-      } catch {
-        return records;
-      }
+      return records;
     }
 
     let watchSupported = location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.port === '8765';

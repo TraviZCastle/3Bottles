@@ -89,13 +89,10 @@ async function loadList() {
   try {
     const res = await fetch('/api/cards', { cache: 'no-store' });
     if (!res.ok) throw new Error();
-    const overrides = readOverrides();
+    try { localStorage.removeItem(OVERRIDE_KEY); } catch {}
     records = (await res.json())
       .filter(card => card?.deep && card.id && card.name)
-      .map(card => {
-        const patch = overrides[card.id];
-        return CardFace.fromRecord(patch ? { ...card, deep: { ...card.deep, ...patch } } : card);
-      });
+      .map(card => CardFace.fromRecord(card));
     loadFailed = false;
   } catch {
     loadFailed = true;
